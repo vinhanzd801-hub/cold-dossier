@@ -759,7 +759,7 @@ def add_comment(case_id: int, payload: CommentPayload):
 def get_categories():
     return [
         {"name": "All Cases", "icon": "fa-layer-group", "desc": "All active dossiers"},
-        {"name": "Latest News", "icon": "fa-bolt-lightning", "desc": "Active developments & DNA updates"},
+        {"name": "Latest News", "icon": "fa-bolt-lightning", "desc": "Daily crime wire, breaking cases & courtroom news"},
         {"name": "Classic Cases", "icon": "fa-clock-rotate-left", "desc": "Legendary historical investigations"},
         {"name": "Most Notorious", "icon": "fa-skull-crossbones", "desc": "Infamous killers & masterminds"}
     ]

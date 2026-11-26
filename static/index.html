@@ -638,6 +638,34 @@
       }
     }
 
+    /* Breaking Crime Wire Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .animate-marquee {
+      display: inline-block;
+      white-space: nowrap;
+      animation: marquee 35s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+    body.theme-white #breaking-news-ticker {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+    }
+    body.theme-white #breaking-news-ticker .text-slate-300,
+    body.theme-white #breaking-news-ticker span {
+      color: #0f172a !important;
+    }
+    body.theme-white #breaking-news-ticker .bg-crimson-600,
+    body.theme-white #breaking-news-ticker .bg-crimson-600 * {
+      color: #ffffff !important;
+      background-color: #dc2626 !important;
+    }
+
     /* ==============================================================
        MASTER CONTRAST SHIELD (GUARANTEED WINNER OVER ALL RULES)
        ============================================================== */
@@ -856,7 +884,24 @@
   </header>
 
   <!-- MAIN CONTAINER (Spacious Desktop Max Width) -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 min-h-[80vh]">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 min-h-[80vh] space-y-6">
+
+    <!-- BREAKING CRIME NEWS WIRE TICKER -->
+    <div id="breaking-news-ticker" class="rounded-xl bg-noir-900 border border-crimson-900/60 overflow-hidden flex items-center p-2 sm:p-2.5 shadow-lg relative cursor-pointer" onclick="app.filterByCategory('Latest News')" title="Click to view all Latest News & Crime Wire dispatches">
+      <div class="flex items-center gap-2 px-3 py-1 rounded bg-crimson-600 text-white font-mono text-[10px] sm:text-xs font-black tracking-wider uppercase flex-shrink-0 shadow-md shadow-crimson-900/50 animate-pulse">
+        <span class="w-2 h-2 rounded-full bg-white"></span>
+        <span>BREAKING WIRE</span>
+      </div>
+      <div class="overflow-hidden whitespace-nowrap ml-3 flex-1 text-xs font-mono text-slate-300">
+        <div class="inline-block animate-marquee hover:pause">
+          <span class="text-white font-bold">CARROLL COUNTY, IN:</span> Richard Allen sentenced to 130 years in prison for Delphi killings; defense files immediate appeal <span class="text-crimson-500 mx-3">•</span>
+          <span class="text-white font-bold">RIVERHEAD, NY:</span> Grand jury unseals new 2024-2025 indictments in Gilgo Beach serial murders trial of Rex Heuermann <span class="text-crimson-500 mx-3">•</span>
+          <span class="text-white font-bold">BOISE, ID:</span> Idaho Fourth District Court relocates Bryan Kohberger capital murder trial to Ada County Courthouse <span class="text-crimson-500 mx-3">•</span>
+          <span class="text-white font-bold">COLUMBIA, SC:</span> S.C. Supreme Court hears oral arguments in Alex Murdaugh jury tampering appeal <span class="text-crimson-500 mx-3">•</span>
+          <span class="text-white font-bold">VAN NUYS, CA:</span> Los Angeles DA recommends immediate resentencing for Lyle & Erik Menendez following new 1988 letter disclosures
+        </div>
+      </div>
+    </div>
 
     <!-- VIEW 1: HOME FEED (Active Case Files) -->
     <section id="view-feed" class="space-y-6">
@@ -1671,8 +1716,9 @@
               <img src="${c.banner_url || 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80'}" alt="${c.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-noir-900 via-transparent to-transparent opacity-90"></div>
               
-              <div class="absolute top-2.5 left-2.5">
+              <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap">
                 <span class="classified-stamp text-[9px] bg-noir-950/80">${c.case_code || 'CASE-FILE'}</span>
+                ${c.category === 'Latest News' ? '<span class="px-2 py-0.5 rounded bg-crimson-600 text-white font-mono text-[9px] font-black uppercase tracking-wider flex items-center gap-1 animate-pulse shadow-md shadow-crimson-900/50"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>LIVE WIRE</span>' : ''}
               </div>
               <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-noir-950/80 text-[10px] text-slate-300 font-mono border border-noir-800">
                 ⏱️ ${c.read_time} min
@@ -1684,7 +1730,10 @@
               <!-- Top Metadata & Title/Excerpt -->
               <div class="space-y-2">
                 <div class="flex items-center justify-between text-[11px] gap-2">
-                  <span class="text-crimson-400 font-bold uppercase tracking-wider font-mono text-[10px]">${c.category}</span>
+                  <span class="text-crimson-400 font-bold uppercase tracking-wider font-mono text-[10px] flex items-center gap-1">
+                    ${c.category === 'Latest News' ? '<span class="w-1.5 h-1.5 rounded-full bg-crimson-500 animate-ping"></span>' : ''}
+                    ${c.category}
+                  </span>
                   ${this.getIntensityCompact(c.intensity_level)}
                 </div>
                 <h4 class="font-title text-base sm:text-lg font-bold text-white group-hover:text-crimson-400 transition-colors leading-snug line-clamp-2 min-h-[2.85rem]">
@@ -2727,9 +2776,13 @@
         if (homeFeaturedHeader) {
           homeFeaturedHeader.classList.toggle('hidden', catName !== "All Cases");
         }
-        document.getElementById('feed-title').innerText = catName === "All Cases" 
-          ? "Active Investigative Files & Archives" 
-          : `${catName} Dossiers`;
+        if (catName === "Latest News") {
+          document.getElementById('feed-title').innerHTML = `🔴 Daily Crime Wire & Courtroom Bulletins`;
+        } else if (catName === "All Cases") {
+          document.getElementById('feed-title').innerText = "Active Investigative Files & Archives";
+        } else {
+          document.getElementById('feed-title').innerText = `${catName} Dossiers`;
+        }
 
         this.setBottomNavActive('home');
         this.loadCases();
