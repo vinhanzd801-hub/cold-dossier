@@ -764,24 +764,67 @@ def get_categories():
         {"name": "Most Notorious", "icon": "fa-skull-crossbones", "desc": "Infamous killers & masterminds"}
     ]
 
-# Serve Frontend Pages
+# Serve Favicon directly
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    ico_path = os.path.join(STATIC_DIR, "favicon.ico")
+    if os.path.exists(ico_path):
+        return FileResponse(ico_path, media_type="image/x-icon")
+    raise HTTPException(status_code=404)
+
+# Serve Frontend Pages with Dynamic Open Graph Social Previews (Zalo, Facebook, Telegram, Messenger)
 @app.get("/", response_class=HTMLResponse)
 @app.get("/case/{case_id}", response_class=HTMLResponse)
 @app.get("/dossier/{case_id}", response_class=HTMLResponse)
-def index_page(case_id: Optional[int] = None):
+def index_page(request: Request, case_id: Optional[int] = None, case: Optional[int] = None, id: Optional[int] = None):
     index_file = os.path.join(STATIC_DIR, "index.html")
-    if os.path.exists(index_file):
-        with open(index_file, "r", encoding="utf-8") as f:
-            content = f.read()
-            return HTMLResponse(
-                content=content,
-                headers={
-                    "Cache-Control": "no-cache, no-store, must-revalidate, max-age=0",
-                    "Pragma": "no-cache",
-                    "Expires": "0"
-                }
-            )
-    return HTMLResponse("<h1>Initializing The Cold Dossier...</h1>")
+    if not os.path.exists(index_file):
+        return HTMLResponse("<h1>Initializing The Cold Dossier...</h1>")
+
+    with open(index_file, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    # Determine if requesting a specific case dossier
+    target_id = case_id or case or id
+    if not target_id:
+        # Check query string params
+        q_case = request.query_params.get("case") or request.query_params.get("id")
+        if q_case and q_case.isdigit():
+            target_id = int(q_case)
+
+    if target_id:
+        try:
+            conn = get_db()
+            row = conn.execute("SELECT * FROM cases WHERE id = ?", (target_id,)).fetchone()
+            conn.close()
+            if row:
+                base_url = "https://fman.site"
+                title = f"{row['title']} — The Cold Dossier"
+                excerpt = (row['excerpt'] or "Classified investigative crime dossier.").strip().replace('"', '&quot;')
+                banner = row['banner_url'] or f"{base_url}/static/og-cover.jpg"
+                if banner.startswith("/"):
+                    banner = f"{base_url}{banner}"
+                permalink = f"{base_url}/?case={target_id}"
+
+                # Replace Title & Description in HTML & Meta tags
+                content = content.replace("THE COLD DOSSIER | Classified True Crime Archives & Daily Crime Wire", title)
+                content = content.replace(
+                    "In-depth forensic dossiers on notorious unsolved cold cases, infamous killers, and active courtroom trials. Featuring evidence photo archives, incident timelines, and audio narration.",
+                    excerpt
+                )
+                content = content.replace("https://fman.site/static/og-cover.jpg", banner)
+                content = content.replace('content="https://fman.site/"', f'content="{permalink}"')
+        except Exception as e:
+            pass
+
+    return HTMLResponse(
+        content=content,
+        headers={
+            "Cache-Control": "no-cache, no-store, must-revalidate, max-age=0",
+            "Pragma": "no-cache",
+            "Expires": "0"
+        }
+    )
 
 @app.get("/admin", response_class=HTMLResponse)
 def admin_page():
