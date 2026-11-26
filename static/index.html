@@ -1912,10 +1912,19 @@
       }
 
       renderCaseDetail(caseItem) {
+        // Accurate Reading & Narration Time Calculation from real word count
+        const caseWords = (caseItem.content || '').split(/\s+/).filter(Boolean).length;
+        const realReadMinutes = Math.max(1, Math.round(caseWords / 220));
+        const realAudioSeconds = Math.max(30, Math.round((caseWords / 135) * 60));
+        this.audioTotalSeconds = realAudioSeconds;
+        this.audioElapsedSeconds = 0;
+        this.currentChunkIndex = 0;
+        this.audioChunks = [];
+
         document.getElementById('detail-code').innerText = caseItem.case_code || 'CASE-ARCHIVE';
         document.getElementById('detail-category').innerText = caseItem.category;
         document.getElementById('detail-intensity').innerHTML = this.getIntensityBadge(caseItem.intensity_level);
-        document.getElementById('detail-readtime').innerHTML = `<i class="fa-regular fa-clock mr-1"></i>${caseItem.read_time || 5} min read`;
+        document.getElementById('detail-readtime').innerHTML = `<i class="fa-regular fa-clock mr-1"></i>${realReadMinutes} min read`;
         document.getElementById('detail-title').innerText = caseItem.title;
         document.getElementById('detail-author').innerText = caseItem.author || 'Senior Profiler';
         document.getElementById('detail-date').innerText = caseItem.created_at || 'Archived File';
@@ -1930,9 +1939,9 @@
         const audioStatus = document.getElementById('audio-status-text');
         const voiceSelect = document.getElementById('audio-voice-select');
         if (curTimeEl) curTimeEl.innerText = '00:00';
-        if (totalTimeEl) totalTimeEl.innerText = this.formatAudioTime((caseItem.read_time || 15) * 60);
+        if (totalTimeEl) totalTimeEl.innerText = this.formatAudioTime(realAudioSeconds);
         if (slider) slider.value = 0;
-        if (audioStatus) audioStatus.innerText = 'Listen to full case investigation';
+        if (audioStatus) audioStatus.innerText = `Listen to investigation (${this.formatAudioTime(realAudioSeconds)})`;
         if (voiceSelect) voiceSelect.value = this.selectedVoiceStyle || 'noir';
 
         const bannerTitleText = document.getElementById('detail-banner-title-text');
@@ -2620,7 +2629,8 @@
           const fullText = this.getCleanStoryText();
           this.audioChunks = this.splitTextIntoChunks(fullText, 190);
           this.currentChunkIndex = 0;
-          this.audioTotalSeconds = (this.currentCaseData?.read_time || 15) * 60;
+          const words = fullText.split(/\s+/).filter(Boolean).length;
+          this.audioTotalSeconds = Math.max(30, Math.round((words / 135) * 60));
           this.audioElapsedSeconds = 0;
         }
 
@@ -2731,7 +2741,8 @@
         if (!this.audioChunks || this.audioChunks.length === 0) {
           const fullText = this.getCleanStoryText();
           this.audioChunks = this.splitTextIntoChunks(fullText, 190);
-          this.audioTotalSeconds = (this.currentCaseData?.read_time || 15) * 60;
+          const words = fullText.split(/\s+/).filter(Boolean).length;
+          this.audioTotalSeconds = Math.max(30, Math.round((words / 135) * 60));
         }
 
         const totalChunks = this.audioChunks.length || 1;
