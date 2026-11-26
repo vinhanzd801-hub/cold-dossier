@@ -764,12 +764,19 @@ def get_categories():
         {"name": "Most Notorious", "icon": "fa-skull-crossbones", "desc": "Infamous killers & masterminds"}
     ]
 
-# Serve Favicon directly
+# Serve Favicon and OG Banner directly from root
 @app.get("/favicon.ico", include_in_schema=False)
 def favicon():
     ico_path = os.path.join(STATIC_DIR, "favicon.ico")
     if os.path.exists(ico_path):
         return FileResponse(ico_path, media_type="image/x-icon")
+    raise HTTPException(status_code=404)
+
+@app.get("/og-banner.jpg", include_in_schema=False)
+def og_banner():
+    banner_path = os.path.join(STATIC_DIR, "og-banner.jpg")
+    if os.path.exists(banner_path):
+        return FileResponse(banner_path, media_type="image/jpeg")
     raise HTTPException(status_code=404)
 
 # Serve Frontend Pages with Dynamic Open Graph Social Previews (Zalo, Facebook, Telegram, Messenger)
@@ -800,19 +807,23 @@ def index_page(request: Request, case_id: Optional[int] = None, case: Optional[i
             if row:
                 base_url = "https://fman.site"
                 title = f"{row['title']} — The Cold Dossier"
-                excerpt = (row['excerpt'] or "Classified investigative crime dossier.").strip().replace('"', '&quot;')
-                banner = row['banner_url'] or f"{base_url}/static/og-cover.jpg"
+                excerpt = (row['excerpt'] or "Declassified case files, forensic timelines, and unsolved mysteries.").strip().replace('"', '&quot;')
+                banner = row['banner_url'] or f"{base_url}/og-banner.jpg"
                 if banner.startswith("/"):
                     banner = f"{base_url}{banner}"
                 permalink = f"{base_url}/?case={target_id}"
 
                 # Replace Title & Description in HTML & Meta tags
-                content = content.replace("THE COLD DOSSIER | Classified True Crime Archives & Daily Crime Wire", title)
+                content = content.replace("The Cold Dossier — Classified True Crime Archives", title)
                 content = content.replace(
-                    "In-depth forensic dossiers on notorious unsolved cold cases, infamous killers, and active courtroom trials. Featuring evidence photo archives, incident timelines, and audio narration.",
+                    "Declassified case files, forensic timelines, and unsolved mysteries. Read the full investigation dossiers.",
                     excerpt
                 )
-                content = content.replace("https://fman.site/static/og-cover.jpg", banner)
+                content = content.replace(
+                    "Explore declassified case files, forensic timelines, and unsolved mysteries. Dive into the evidence behind history’s most chilling true crime archives.",
+                    excerpt
+                )
+                content = content.replace("https://fman.site/og-banner.jpg", banner)
                 content = content.replace('content="https://fman.site/"', f'content="{permalink}"')
         except Exception as e:
             pass
