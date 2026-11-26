@@ -1,0 +1,2897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>THE COLD DOSSIER | Classified True Crime & Unsolved Mysteries</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display, Cinzel, Inter, Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            noir: {
+              950: '#07080a',
+              900: '#0d0f14',
+              850: '#13161e',
+              800: '#1b1f2b',
+              700: '#282d3e',
+              600: '#3a4157'
+            },
+            crimson: {
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d'
+            },
+            ambernoir: '#d97706'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+            title: ['Playfair Display', 'serif'],
+            cinzel: ['Cinzel', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Mobile-first touch behavior */
+    html {
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #07080a;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overscroll-behavior-y: none;
+    }
+    
+    /* Sleek custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0f14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #dc2626;
+      border-radius: 4px;
+    }
+
+    /* Dramatic Black & White Reading Themes */
+    body.theme-black {
+      background-color: #07080a !important;
+      color: #f1f5f9 !important;
+    }
+
+    /* Clean Crisp High-Contrast White Theme */
+    body.theme-white {
+      background-color: #f4f5f8 !important;
+      color: #09090b !important;
+    }
+    body.theme-white header#main-header,
+    body.theme-white .bg-noir-950,
+    body.theme-white .bg-noir-900,
+    body.theme-white .bg-noir-850 {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+    }
+    body.theme-white .border-noir-900,
+    body.theme-white .border-noir-800,
+    body.theme-white .border-noir-700 {
+      border-color: #e2e8f0 !important;
+    }
+
+    /* Sharp Dark Typography on White Pages */
+    body.theme-white h1,
+    body.theme-white h2,
+    body.theme-white h3,
+    body.theme-white h4,
+    body.theme-white .font-title,
+    body.theme-white .font-cinzel {
+      color: #09090b !important;
+      font-weight: 800 !important;
+    }
+
+    /* Universal Sharp Dark Typography on White Theme */
+    body.theme-white .text-slate-200 {
+      color: #09090b !important;
+    }
+    body.theme-white .text-slate-300 {
+      color: #18181b !important;
+      font-weight: 500 !important;
+    }
+    body.theme-white .text-slate-400 {
+      color: #27272a !important;
+      font-weight: 500 !important;
+    }
+    body.theme-white .text-slate-500 {
+      color: #52525b !important;
+    }
+
+    /* Article Content Typography in White Theme */
+    body.theme-white .story-content {
+      color: #09090b !important;
+    }
+    body.theme-white .story-content p {
+      color: #09090b !important;
+      font-size: 1.05rem !important;
+      line-height: 1.85 !important;
+      font-weight: 450 !important;
+    }
+    body.theme-white .story-content strong,
+    body.theme-white .story-content b,
+    body.theme-white .story-content .story-strong {
+      color: #000000 !important;
+      font-weight: 800 !important;
+    }
+    body.theme-white .story-content .story-bullet-text {
+      color: #09090b !important;
+      font-weight: 500 !important;
+    }
+    body.theme-white .story-content em,
+    body.theme-white .story-content .story-italic {
+      color: #18181b !important;
+      font-style: italic !important;
+    }
+    body.theme-white .story-content h2,
+    body.theme-white .story-content h3 {
+      color: #000000 !important;
+      border-color: #e2e8f0 !important;
+    }
+    body.theme-white .story-content blockquote {
+      background-color: #f1f5f9 !important;
+      border-left-color: #dc2626 !important;
+      color: #09090b !important;
+      font-weight: 500 !important;
+    }
+    body.theme-white .story-content blockquote p {
+      color: #09090b !important;
+    }
+
+    /* Figures & Archival Photos inside Article in White Theme */
+    body.theme-white figure {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+    }
+    body.theme-white figcaption {
+      background-color: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+      color: #09090b !important;
+    }
+    body.theme-white figcaption span {
+      color: #09090b !important;
+      font-weight: 500 !important;
+    }
+    body.theme-white figcaption .font-mono {
+      background-color: #fee2e2 !important;
+      color: #b91c1c !important;
+      border-color: #fca5a5 !important;
+      font-weight: 700 !important;
+    }
+
+    /* Card Typography in White Theme */
+    body.theme-white .card-crime-hover {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 4px 15px -2px rgba(0, 0, 0, 0.05) !important;
+    }
+    body.theme-white .card-crime-hover:hover {
+      box-shadow: 0 12px 28px -4px rgba(220, 38, 38, 0.18) !important;
+      border-color: #f87171 !important;
+    }
+    body.theme-white .card-crime-hover h4 {
+      color: #09090b !important;
+      font-weight: 800 !important;
+    }
+    body.theme-white .card-crime-hover p {
+      color: #27272a !important;
+      font-weight: 500 !important;
+      line-height: 1.55 !important;
+    }
+    body.theme-white .card-crime-hover .mt-3,
+    body.theme-white .card-crime-hover .mt-4 {
+      border-top-color: #f1f5f9 !important;
+    }
+    body.theme-white .card-crime-hover span {
+      color: #3f3f46;
+    }
+    body.theme-white .card-crime-hover strong {
+      color: #09090b !important;
+      font-weight: 700 !important;
+    }
+
+    /* Intensity & Category Badges on White Cards */
+    body.theme-white .card-crime-hover .border-zinc-700,
+    body.theme-white .card-crime-hover .border-amber-900\/60,
+    body.theme-white .card-crime-hover .border-amber-800\/80,
+    body.theme-white .card-crime-hover .border-crimson-800 {
+      background-color: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      color: #09090b !important;
+    }
+
+    /* ==============================================================
+       SHIELD: HERO FEATURED BANNER OVERLAY TEXT ALWAYS PURE CRISP WHITE
+       (Placed after general rules to guarantee override)
+       ============================================================== */
+    #hero-featured,
+    body.theme-white #hero-featured {
+      background-color: #07080a !important;
+      border-color: #27272a !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+    }
+    #hero-featured *,
+    body.theme-white #hero-featured * {
+      color: #ffffff !important;
+    }
+    #hero-featured h3,
+    body.theme-white #hero-featured h3,
+    #hero-featured .font-title,
+    body.theme-white #hero-featured .font-title {
+      color: #ffffff !important;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 24px rgba(0, 0, 0, 0.9) !important;
+    }
+    #hero-featured p,
+    body.theme-white #hero-featured p {
+      color: #f4f4f5 !important;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95) !important;
+      opacity: 0.95 !important;
+    }
+    #hero-featured span,
+    body.theme-white #hero-featured span,
+    #hero-featured strong,
+    body.theme-white #hero-featured strong,
+    #hero-featured i,
+    body.theme-white #hero-featured i {
+      color: #f4f4f5 !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+    }
+    #hero-featured .bg-crimson-600,
+    body.theme-white #hero-featured .bg-crimson-600 {
+      background-color: #dc2626 !important;
+      color: #ffffff !important;
+    }
+    #hero-featured .classified-stamp,
+    body.theme-white #hero-featured .classified-stamp {
+      background-color: rgba(0, 0, 0, 0.88) !important;
+      color: #ef4444 !important;
+      border-color: #ef4444 !important;
+      text-shadow: none !important;
+    }
+    #hero-featured .fa-heart,
+    body.theme-white #hero-featured .fa-heart {
+      color: #ef4444 !important;
+    }
+
+    /* Red Badges & Buttons ALWAYS Keep Pure White Text/Icons */
+    body.theme-white .bg-crimson-600,
+    body.theme-white .bg-crimson-700,
+    body.theme-white .bg-crimson-800,
+    body.theme-white #audio-play-btn,
+    body.theme-white [class*="bg-crimson-600"],
+    body.theme-white [class*="bg-crimson-700"] {
+      color: #ffffff !important;
+    }
+    body.theme-white .bg-crimson-600 *,
+    body.theme-white .bg-crimson-700 *,
+    body.theme-white #audio-play-btn * {
+      color: #ffffff !important;
+    }
+
+    /* Audio Bar in White Theme */
+    body.theme-white .from-noir-900.via-crimson-950\/40 {
+      background: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+    }
+    body.theme-white .from-noir-900.via-crimson-950\/40 .text-white {
+      color: #09090b !important;
+    }
+    body.theme-white #audio-status-text {
+      color: #52525b !important;
+      font-weight: 500 !important;
+    }
+    body.theme-white #audio-current-time {
+      color: #dc2626 !important;
+      font-weight: 700 !important;
+    }
+    body.theme-white #audio-total-time {
+      color: #64748b !important;
+    }
+    body.theme-white #audio-seek-slider {
+      background: #e2e8f0 !important;
+    }
+    body.theme-white #audio-voice-select {
+      background-color: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      color: #09090b !important;
+    }
+
+    /* Article Reading View Details in White Theme */
+    body.theme-white #detail-title {
+      color: #09090b !important;
+    }
+    body.theme-white #detail-author {
+      color: #09090b !important;
+    }
+    body.theme-white #detail-date {
+      color: #52525b !important;
+    }
+    body.theme-white #detail-views,
+    body.theme-white #detail-likes,
+    body.theme-white #detail-readtime {
+      color: #3f3f46 !important;
+    }
+    body.theme-white #detail-excerpt {
+      color: #18181b !important;
+      font-weight: 600 !important;
+    }
+
+    /* Figure & Captions in White Theme */
+    body.theme-white .story-content figure {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08) !important;
+    }
+    body.theme-white .story-content figcaption {
+      background-color: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+      color: #1e293b !important;
+      font-weight: 600 !important;
+    }
+    body.theme-white .story-content figcaption span.bg-noir-950 {
+      background-color: #fee2e2 !important;
+      color: #b91c1c !important;
+      border-color: #fca5a5 !important;
+      font-weight: 700 !important;
+    }
+
+    /* Detail Banner Caption Bar */
+    body.theme-white #detail-banner-caption-bar {
+      background-color: rgba(255, 255, 255, 0.95) !important;
+      border-color: #cbd5e1 !important;
+      color: #09090b !important;
+      font-weight: 600 !important;
+    }
+    body.theme-white #detail-banner-source {
+      background-color: #fee2e2 !important;
+      color: #b91c1c !important;
+      border-color: #fca5a5 !important;
+      font-weight: 700 !important;
+    }
+
+    /* Forms, Modals & Categories */
+    body.theme-white input,
+    body.theme-white textarea,
+    body.theme-white select {
+      background-color: #f8fafc !important;
+      color: #09090b !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.theme-white input::placeholder,
+    body.theme-white textarea::placeholder {
+      color: #94a3b8 !important;
+    }
+    body.theme-white #categories-container button:not(.bg-crimson-600) {
+      background-color: #ffffff !important;
+      color: #334155 !important;
+      border-color: #e2e8f0 !important;
+    }
+    body.theme-white #categories-container button:not(.bg-crimson-600):hover {
+      background-color: #f1f5f9 !important;
+      color: #09090b !important;
+    }
+    body.theme-white #modal-reader-settings > div,
+    body.theme-white #modal-tip > div {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+    }
+    body.theme-white #modal-reader-settings button.bg-noir-950 {
+      background-color: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      color: #09090b !important;
+    }
+
+    /* Interactive Sections: Timeline, Evidence, Poll, Comments in White Theme */
+    body.theme-white #timeline-section,
+    body.theme-white #evidence-section,
+    body.theme-white #poll-section,
+    body.theme-white .rounded-2xl.bg-noir-900\/80 {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04) !important;
+    }
+    body.theme-white #timeline-list p {
+      color: #18181b !important;
+      font-weight: 500 !important;
+    }
+    body.theme-white #evidence-list div.p-3 {
+      background-color: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+    body.theme-white #evidence-list h4 {
+      color: #09090b !important;
+      font-weight: 700 !important;
+    }
+    body.theme-white #evidence-list p {
+      color: #3f3f46 !important;
+    }
+    body.theme-white #poll-options-container div {
+      background-color: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+    body.theme-white #poll-options-container span {
+      color: #09090b !important;
+      font-weight: 600 !important;
+    }
+    body.theme-white #comments-list div.p-3 {
+      background-color: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+    body.theme-white #comments-list p {
+      color: #18181b !important;
+    }
+    body.theme-white #sidebar-top-cases-list h4,
+    body.theme-white #related-cases-grid h4 {
+      color: #09090b !important;
+      font-weight: 800 !important;
+    }
+    body.theme-white #related-cases-grid p {
+      color: #27272a !important;
+      font-weight: 500 !important;
+    }
+    body.theme-white #related-cases-grid span,
+    body.theme-white #sidebar-top-cases-list span {
+      color: #3f3f46 !important;
+      font-weight: 500 !important;
+    }
+    body.theme-white #sidebar-top-cases-list div.hover\:bg-noir-850\/80:hover {
+      background-color: #f8fafc !important;
+    }
+
+    /* Mobile Bottom Navigation in White Mode */
+    body.theme-white #mobile-bottom-nav {
+      background-color: rgba(255, 255, 255, 0.98) !important;
+      border-top-color: #e2e8f0 !important;
+      box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.05) !important;
+    }
+    body.theme-white #mobile-bottom-nav button:not(.text-crimson-500) {
+      color: #64748b !important;
+    }
+    body.theme-white #mobile-bottom-nav button:not(.text-crimson-500):hover {
+      color: #0f172a !important;
+    }
+
+    /* Reading typography options */
+    .reader-font-serif {
+      font-family: 'Merriweather', serif !important;
+    }
+    .reader-font-sans {
+      font-family: 'Inter', sans-serif !important;
+    }
+
+    /* Reading Progress Bar */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #dc2626, #f59e0b, #ef4444);
+      z-index: 100;
+      width: 0%;
+      transition: width 0.1s ease;
+    }
+
+    /* Classified FBI/Forensics Stamp Badge */
+    .classified-stamp {
+      display: inline-block;
+      padding: 2px 7px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      border: 1.5px solid #dc2626;
+      color: #ef4444;
+      transform: rotate(-3deg);
+      mask-image: radial-gradient(circle, rgba(0,0,0,1) 75%, rgba(0,0,0,0.6) 100%);
+    }
+
+    /* Horizontal Category Pill scrollbar hide */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Audio wave animation */
+    @keyframes wave {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+    .audio-bar:nth-child(1) { animation: wave 1.2s infinite ease-in-out; }
+    .audio-bar:nth-child(2) { animation: wave 0.8s infinite 0.2s ease-in-out; }
+    .audio-bar:nth-child(3) { animation: wave 1.1s infinite 0.4s ease-in-out; }
+    .audio-bar:nth-child(4) { animation: wave 0.9s infinite 0.1s ease-in-out; }
+    .audio-bar:nth-child(5) { animation: wave 1.3s infinite 0.3s ease-in-out; }
+    #audio-wave.paused-wave .audio-bar {
+      animation-play-state: paused !important;
+    }
+
+    /* Audio Seek Slider Styling */
+    #audio-seek-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #27272a;
+      outline: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #audio-seek-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ef4444;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    #audio-seek-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+      background: #dc2626;
+    }
+    #audio-seek-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ef4444;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+    }
+
+    /* Shimmer card glow on hover/active */
+    .card-crime-hover {
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease;
+    }
+    .card-crime-hover:active {
+      transform: scale(0.985);
+    }
+    @media(min-width: 768px) {
+      .card-crime-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px -8px rgba(220, 38, 38, 0.3);
+      }
+    }
+
+    /* Magazine-grade Drop-cap for story beginning */
+    .story-content p:first-of-type::first-letter {
+      float: left;
+      font-size: 3.4rem;
+      line-height: 0.8;
+      font-weight: 900;
+      padding-right: 0.5rem;
+      padding-top: 0.2rem;
+      color: #ef4444;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Archival Evidence Figure & Caption Styling */
+    .story-content figure {
+      margin: 1.75rem 0;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid #27272a;
+      background-color: #09090b;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+    }
+    .story-content figure img {
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .story-content figure:hover img {
+      transform: scale(1.02);
+    }
+    .story-content figcaption {
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      background-color: #111116;
+      border-top: 1px solid #27272a;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    @media (min-width: 640px) {
+      .story-content figcaption {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* ==============================================================
+       MASTER CONTRAST SHIELD (GUARANTEED WINNER OVER ALL RULES)
+       ============================================================== */
+    /* 1. Hero Featured Card ALWAYS Pure Crisp White on Dark Image */
+    #hero-featured,
+    body.theme-white #hero-featured,
+    body.theme-black #hero-featured {
+      background-color: #07080a !important;
+      border-color: #27272a !important;
+    }
+    #hero-featured *,
+    body.theme-white #hero-featured *,
+    body.theme-black #hero-featured * {
+      color: #ffffff;
+    }
+    #hero-featured h3,
+    body.theme-white #hero-featured h3,
+    #hero-featured .font-title,
+    body.theme-white #hero-featured .font-title {
+      color: #ffffff !important;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 24px rgba(0, 0, 0, 0.9) !important;
+    }
+    #hero-featured p,
+    body.theme-white #hero-featured p {
+      color: #f4f4f5 !important;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95) !important;
+    }
+    #hero-featured span,
+    body.theme-white #hero-featured span,
+    #hero-featured strong,
+    body.theme-white #hero-featured strong {
+      color: #f4f4f5 !important;
+    }
+    #hero-featured .bg-crimson-600,
+    body.theme-white #hero-featured .bg-crimson-600 {
+      background-color: #dc2626 !important;
+      color: #ffffff !important;
+    }
+    #hero-featured .classified-stamp,
+    body.theme-white #hero-featured .classified-stamp {
+      background-color: rgba(0, 0, 0, 0.88) !important;
+      color: #ef4444 !important;
+      border-color: #dc2626 !important;
+    }
+
+    /* 2. White Theme Dossier Article Reading: PURE JET-BLACK CONTRAST */
+    body.theme-white #detail-content,
+    body.theme-white #detail-content *,
+    body.theme-white .story-content,
+    body.theme-white .story-content * {
+      color: #09090b !important;
+    }
+    body.theme-white #detail-content p,
+    body.theme-white .story-content p {
+      color: #09090b !important;
+      font-size: 1.05rem !important;
+      line-height: 1.85 !important;
+      font-weight: 450 !important;
+    }
+    body.theme-white .story-content strong,
+    body.theme-white .story-content b,
+    body.theme-white .story-content .story-strong,
+    body.theme-white #detail-content strong {
+      color: #000000 !important;
+      font-weight: 800 !important;
+    }
+    body.theme-white .story-content em,
+    body.theme-white .story-content i,
+    body.theme-white .story-content .story-italic,
+    body.theme-white #detail-content em {
+      color: #18181b !important;
+      font-style: italic !important;
+      font-weight: 500 !important;
+    }
+    body.theme-white .story-bullet,
+    body.theme-white .story-bullet-text,
+    body.theme-white #detail-content .story-bullet-text {
+      color: #09090b !important;
+      font-weight: 500 !important;
+    }
+    body.theme-white .story-content .text-crimson-500,
+    body.theme-white .story-content .text-crimson-400,
+    body.theme-white #detail-content .text-crimson-500 {
+      color: #dc2626 !important;
+    }
+    body.theme-white .story-content h2,
+    body.theme-white .story-content h3 {
+      color: #000000 !important;
+      border-bottom-color: #e2e8f0 !important;
+    }
+    body.theme-white .story-content blockquote {
+      background-color: #f1f5f9 !important;
+      border-left-color: #dc2626 !important;
+      color: #09090b !important;
+    }
+    body.theme-white .story-content blockquote p {
+      color: #09090b !important;
+    }
+    body.theme-white #detail-excerpt {
+      color: #09090b !important;
+      font-weight: 600 !important;
+    }
+    body.theme-white figure,
+    body.theme-white .story-content figure {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+    }
+    body.theme-white figcaption,
+    body.theme-white .story-content figcaption {
+      background-color: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+      color: #09090b !important;
+    }
+    body.theme-white figcaption span,
+    body.theme-white .story-content figcaption span {
+      color: #09090b !important;
+    }
+    body.theme-white figcaption .font-mono,
+    body.theme-white .story-content figcaption .font-mono {
+      background-color: #fee2e2 !important;
+      color: #b91c1c !important;
+      border-color: #fca5a5 !important;
+      font-weight: 700 !important;
+    }
+  </style>
+</head>
+<body class="theme-black selection:bg-crimson-600 selection:text-white pb-20 md:pb-12">
+
+  <!-- Top Fixed Reading Progress -->
+  <div id="reading-progress"></div>
+
+  <!-- STICKY TOP NAVBAR (Desktop & Mobile Optimized - Expanded Size) -->
+  <header id="main-header" class="sticky top-0 z-40 bg-noir-950/95 backdrop-blur-md border-b border-noir-800 transition-all duration-300 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="javascript:void(0)" onclick="app.goHome()" class="flex items-center gap-3 sm:gap-3.5 group">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-crimson-700 to-noir-950 border border-crimson-600 flex items-center justify-center shadow-xl shadow-crimson-900/50 group-hover:border-crimson-500 transition-all">
+          <i class="fa-solid fa-fingerprint text-crimson-500 text-xl sm:text-2xl group-hover:scale-110 transition-transform"></i>
+        </div>
+        <div>
+          <span class="font-cinzel text-xl sm:text-2xl md:text-3xl font-black tracking-wider text-white flex items-center gap-1.5">
+            THE COLD <span class="text-crimson-500">DOSSIER</span>
+          </span>
+          <span class="block text-[9px] sm:text-[10px] tracking-[0.28em] text-slate-400 font-mono uppercase">CLASSIFIED TRUE CRIME ARCHIVES</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu (Hidden on Mobile) -->
+      <nav class="hidden md:flex items-center gap-2 font-semibold text-sm text-slate-300">
+        <button onclick="app.goHome()" class="px-4 py-2 rounded-xl hover:bg-noir-850 hover:text-white transition-colors flex items-center gap-2">
+          <i class="fa-solid fa-newspaper text-crimson-500"></i>
+          <span>Dossiers Feed</span>
+        </button>
+        <button onclick="app.openBookmarksView()" class="px-4 py-2 rounded-xl hover:bg-noir-850 hover:text-white transition-colors flex items-center gap-2 relative">
+          <i class="fa-solid fa-bookmark text-slate-400"></i>
+          <span>Saved Files</span>
+          <span id="header-saved-count" class="hidden px-2 py-0.5 rounded-full bg-crimson-600 text-white font-mono text-[10px] font-bold">0</span>
+        </button>
+      </nav>
+
+      <!-- Quick Action Icons -->
+      <div class="flex items-center gap-2.5">
+        <!-- Search Trigger -->
+        <button onclick="app.toggleSearch()" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-noir-850 hover:bg-noir-800 border border-noir-700 flex items-center justify-center text-slate-300 hover:text-white transition-colors shadow-sm" title="Search case files">
+          <i class="fa-solid fa-magnifying-glass text-sm sm:text-base"></i>
+        </button>
+
+        <!-- Reader Display Settings -->
+        <button onclick="app.toggleReaderSettingsModal()" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-noir-850 hover:bg-noir-800 border border-noir-700 flex items-center justify-center text-slate-300 hover:text-white transition-colors shadow-sm" title="Reader formatting">
+          <span class="font-serif font-bold text-sm sm:text-base">Aa</span>
+        </button>
+
+        <!-- Tip Line Button (Desktop/Tablet) -->
+        <button onclick="app.openTipModal()" class="hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-xl bg-crimson-950/90 hover:bg-crimson-900 border border-crimson-800 text-crimson-300 hover:text-white font-bold text-xs sm:text-sm shadow-md transition-all">
+          <i class="fa-solid fa-bullhorn text-crimson-400"></i>
+          <span>Send Tip</span>
+        </button>
+
+        <!-- Admin Portal Badge (Visible if logged in as Admin) -->
+        <a id="admin-badge-link" href="/admin" class="hidden px-3 py-1.5 rounded-full bg-crimson-950 border border-crimson-700 text-crimson-400 hover:text-white text-xs font-mono flex items-center gap-1.5">
+          <i class="fa-solid fa-user-shield text-xs"></i>
+          <span>ADMIN</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Search Bar Drawer (Collapsible) -->
+    <div id="search-bar" class="hidden px-4 sm:px-6 lg:px-8 pb-4 pt-2 max-w-7xl mx-auto border-t border-noir-800/80 bg-noir-900/95">
+      <div class="relative">
+        <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+        <input 
+          id="search-input"
+          type="text" 
+          placeholder="Search by suspect, case code, victim, or keyword..." 
+          class="w-full pl-12 pr-12 py-3 rounded-xl bg-noir-950 border border-noir-700 focus:border-crimson-600 focus:outline-none text-sm text-white placeholder-slate-500"
+          oninput="app.handleSearchInput(event)"
+        >
+        <button onclick="app.clearSearch()" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-sm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Category Tab Bar with Gradient Fade Indicator -->
+    <div class="border-t border-noir-900 bg-noir-950/85 relative shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="overflow-x-auto no-scrollbar py-3 sm:py-3.5 pr-14 flex items-center gap-2.5 sm:gap-3.5 whitespace-nowrap" id="categories-container">
+          <!-- Rendered dynamically -->
+        </div>
+        <!-- Right Gradient Fade Indicator for Horizontal Scroll -->
+        <div class="pointer-events-none absolute right-4 sm:right-6 lg:right-8 top-0 bottom-0 w-16 bg-gradient-to-l from-noir-950 via-noir-950/85 to-transparent flex items-center justify-end pr-1 text-slate-500/70">
+          <i class="fa-solid fa-chevron-right text-xs animate-pulse"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER (Spacious Desktop Max Width) -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 min-h-[80vh]">
+
+    <!-- VIEW 1: HOME FEED (Active Case Files) -->
+    <section id="view-feed" class="space-y-6">
+      
+      <!-- Top Section Header: Latest News / Latest Dossier -->
+      <div id="home-featured-header" class="flex items-center gap-2 pb-1">
+        <span class="w-2.5 h-2.5 rounded-full bg-crimson-500 animate-ping"></span>
+        <h2 class="font-cinzel text-xs sm:text-sm font-bold uppercase tracking-wider text-crimson-400">
+          Latest News & Breaking Dossier
+        </h2>
+      </div>
+
+      <!-- Breaking / Featured Dramatic Banner -->
+      <div id="hero-featured" class="relative rounded-2xl overflow-hidden border border-noir-800 bg-noir-900 shadow-2xl cursor-pointer group card-crime-hover" onclick="app.openFeaturedCase()">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Feed Header & Filter Sort -->
+      <div class="flex items-center justify-between pt-4 border-t border-noir-800/80">
+        <div class="flex items-center gap-2.5">
+          <div class="w-2 h-5 rounded-full bg-crimson-600"></div>
+          <h2 id="feed-title" class="font-cinzel text-base md:text-lg font-bold uppercase tracking-wider text-white">
+            Active Investigative Files & Archives
+          </h2>
+          <span id="case-count-badge" class="px-2 py-0.5 rounded-full bg-noir-800 text-[11px] font-mono text-slate-400 border border-noir-700">0</span>
+        </div>
+
+        <!-- Sort dropdown -->
+        <div class="flex items-center gap-1.5 text-xs text-slate-400 bg-noir-900 border border-noir-800 rounded-lg px-2.5 py-1.5">
+          <i class="fa-solid fa-arrow-down-short-wide text-crimson-500"></i>
+          <select id="sort-select" onchange="app.changeSort(this.value)" class="bg-transparent text-slate-300 focus:outline-none cursor-pointer">
+            <option value="newest" class="bg-noir-900">Recently Updated</option>
+            <option value="popular" class="bg-noir-900">Most Read Dossiers</option>
+            <option value="intensity" class="bg-noir-900">High Intensity 🔥</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Crime Cards Grid (Desktop 3 columns, Tablet 2 columns, Mobile 1 column) -->
+      <div id="cases-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+        <!-- Dynamic Cards -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-16 px-4 bg-noir-900/60 rounded-2xl border border-noir-800">
+        <i class="fa-solid fa-box-archive text-4xl text-slate-600 mb-3 block"></i>
+        <h3 class="text-base font-semibold text-slate-300">No Matching Dossiers Found</h3>
+        <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">Try clearing search filters or searching for another keyword or suspect name.</p>
+        <button onclick="app.resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-medium">
+          View All Case Files
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: SINGLE CASE DETAIL (Reader Article View with Sidebar & Related Cases) -->
+    <article id="view-article" class="hidden space-y-8 animate-fadeIn">
+      <!-- Back Navigation & Action Bar -->
+      <div class="flex items-center justify-between py-1">
+        <button onclick="app.goHome()" class="flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white px-3.5 py-2 rounded-xl bg-noir-900 border border-noir-800 hover:border-crimson-800 transition-colors">
+          <i class="fa-solid fa-arrow-left text-crimson-500"></i>
+          <span>Return to Dossiers</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <!-- Bookmark button -->
+          <button id="detail-bookmark-btn" onclick="app.toggleCurrentBookmark()" class="w-9 h-9 rounded-xl bg-noir-900 border border-noir-800 flex items-center justify-center text-slate-400 hover:text-crimson-500 transition-colors shadow-sm" title="Bookmark case">
+            <i class="fa-regular fa-bookmark"></i>
+          </button>
+          
+          <!-- Share button -->
+          <button onclick="app.shareCase()" class="w-9 h-9 rounded-xl bg-noir-900 border border-noir-800 flex items-center justify-center text-slate-400 hover:text-white transition-colors shadow-sm" title="Share case link">
+            <i class="fa-solid fa-share-nodes"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Layout: 2 Columns on Desktop (Main Article Column + Sticky Sidebar) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left / Primary Investigative Column (8 cols on lg) -->
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Article Header & Badges -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span id="detail-code" class="classified-stamp font-mono text-[11px]">CASE-XXX</span>
+              <span id="detail-category" class="px-3 py-1 rounded-full bg-crimson-900/40 text-crimson-400 border border-crimson-800/60 font-bold text-xs"></span>
+              <span id="detail-intensity"></span>
+              <span id="detail-readtime" class="text-slate-400 text-xs ml-auto font-mono"><i class="fa-regular fa-clock mr-1"></i>5 min read</span>
+            </div>
+
+            <h1 id="detail-title" class="font-title text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-tight">
+              <!-- Case Title -->
+            </h1>
+
+            <!-- Author, Date, Views Row -->
+            <div class="flex items-center justify-between text-xs text-slate-400 pb-3 border-b border-noir-800">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-noir-800 border border-noir-700 flex items-center justify-center text-crimson-500 text-xs">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                  <span id="detail-author" class="font-bold text-slate-200 block leading-tight"></span>
+                  <span id="detail-date" class="text-[10px] text-slate-500 font-mono"></span>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 text-slate-400 font-mono text-xs">
+                <span><i class="fa-regular fa-eye mr-1 text-slate-500"></i><span id="detail-views">0</span></span>
+                <button onclick="app.likeCurrentCase()" class="flex items-center gap-1 text-slate-400 hover:text-crimson-500 transition-colors">
+                  <i class="fa-regular fa-heart text-crimson-500"></i>
+                  <span id="detail-likes">0</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Audio Narration Player Bar with Progress Scrubber -->
+          <div class="rounded-2xl bg-gradient-to-r from-noir-900 via-crimson-950/40 to-noir-900 border border-crimson-900/40 p-3 sm:p-4 shadow-lg space-y-2.5">
+            <div class="flex items-center justify-between gap-3">
+              
+              <!-- Left: Play/Pause Button + Skip Buttons + Title -->
+              <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
+                <button id="audio-play-btn" onclick="app.toggleAudioPlayer()" class="w-11 h-11 rounded-full bg-crimson-600 hover:bg-crimson-700 text-white flex items-center justify-center shadow-lg shadow-crimson-900/50 flex-shrink-0 transition-transform active:scale-95" title="Play / Pause Audio">
+                  <i class="fa-solid fa-play text-base ml-0.5" id="audio-play-icon"></i>
+                </button>
+
+                <!-- Rewind 15s -->
+                <button onclick="app.skipAudio(-15)" class="text-slate-400 hover:text-white transition-colors p-1 text-xs" title="Rewind 15 seconds">
+                  <i class="fa-solid fa-rotate-left"></i>
+                  <span class="text-[9px] font-mono -ml-0.5">15</span>
+                </button>
+
+                <!-- Forward 15s -->
+                <button onclick="app.skipAudio(15)" class="text-slate-400 hover:text-white transition-colors p-1 text-xs" title="Forward 15 seconds">
+                  <i class="fa-solid fa-rotate-right"></i>
+                  <span class="text-[9px] font-mono -ml-0.5">15</span>
+                </button>
+
+                <div class="min-w-0 flex-1 ml-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs sm:text-sm font-bold text-white uppercase tracking-wider truncate">Audio Narration</span>
+                    <!-- Narrator Voice Style Selector -->
+                    <select id="audio-voice-select" onchange="app.changeVoiceStyle(this.value)" class="text-[10px] font-mono bg-noir-950 border border-noir-800 text-slate-300 rounded px-1.5 py-0.5 focus:outline-none focus:border-crimson-600 cursor-pointer" title="Narrator Voice Style">
+                      <option value="noir">🎙️ Noir Detective</option>
+                      <option value="story">🎙️ Natural Storyteller</option>
+                      <option value="profiler">🎙️ Forensic Profiler</option>
+                    </select>
+                  </div>
+                  <p id="audio-status-text" class="text-[11px] text-slate-400 truncate mt-0.5">Listen to full case investigation</p>
+                </div>
+              </div>
+
+              <!-- Right: Equalizer Animation Wave -->
+              <div class="flex items-center gap-1 h-5 pr-1 opacity-30 transition-opacity paused-wave" id="audio-wave">
+                <span class="audio-bar w-1 bg-crimson-500 rounded-full h-3"></span>
+                <span class="audio-bar w-1 bg-crimson-500 rounded-full h-5"></span>
+                <span class="audio-bar w-1 bg-crimson-500 rounded-full h-2"></span>
+                <span class="audio-bar w-1 bg-crimson-500 rounded-full h-4"></span>
+                <span class="audio-bar w-1 bg-crimson-500 rounded-full h-3"></span>
+              </div>
+            </div>
+
+            <!-- Scrubber / Timeline Slider Row -->
+            <div class="flex items-center gap-2.5 pt-1">
+              <span id="audio-current-time" class="text-[10px] sm:text-[11px] font-mono text-crimson-400 font-bold w-10 text-left">00:00</span>
+              <div class="flex-1 relative flex items-center">
+                <input type="range" id="audio-seek-slider" min="0" max="100" value="0" step="0.2" oninput="app.onAudioSeek(this.value)" class="w-full h-1.5 bg-noir-800 rounded-lg appearance-none cursor-pointer accent-crimson-600 focus:outline-none" title="Drag to seek anywhere in story">
+              </div>
+              <span id="audio-total-time" class="text-[10px] sm:text-[11px] font-mono text-slate-400 w-10 text-right">00:00</span>
+            </div>
+          </div>
+
+          <!-- Feature Image / Crime Scene Photo with Archival Source Citation -->
+          <div class="relative rounded-2xl overflow-hidden border border-noir-800 bg-noir-950 aspect-video shadow-xl">
+            <img id="detail-banner" src="" alt="Crime Scene" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-noir-950 via-transparent to-transparent opacity-85"></div>
+            <div id="detail-banner-caption-bar" class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-slate-300 font-mono bg-noir-950/90 px-3 py-1.5 rounded-lg border border-noir-800 backdrop-blur-md">
+              <span id="detail-banner-title" class="flex items-center gap-1.5 truncate">
+                <i class="fa-solid fa-camera text-crimson-500"></i>
+                <span id="detail-banner-title-text" class="truncate">FORENSIC ARCHIVAL EVIDENCE PHOTOGRAPHY</span>
+              </span>
+              <span id="detail-banner-source" class="text-[9px] text-crimson-400 uppercase font-mono px-2 py-0.5 rounded bg-crimson-950/80 border border-crimson-900/60 ml-2 flex-shrink-0">
+                OFFICIAL ARCHIVES
+              </span>
+            </div>
+          </div>
+
+          <!-- Case Hook / Lead Excerpt -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-noir-900/80 border-l-4 border-crimson-600 text-base font-serif italic text-slate-200 leading-relaxed shadow-md">
+            <span id="detail-excerpt"></span>
+          </div>
+
+          <!-- INTERACTIVE CRIME TIMELINE -->
+          <div id="timeline-section" class="hidden rounded-2xl bg-noir-900/70 border border-noir-800 p-4 space-y-3">
+            <div class="flex items-center gap-2 pb-2 border-b border-noir-800">
+              <i class="fa-solid fa-timeline text-crimson-500 text-sm"></i>
+              <h3 class="font-cinzel text-xs font-bold uppercase tracking-wider text-slate-200">
+                Case Chronology & Incident Timeline
+              </h3>
+            </div>
+            <div id="timeline-list" class="relative pl-5 border-l-2 border-noir-700 space-y-4 my-2">
+              <!-- Rendered items -->
+            </div>
+          </div>
+
+          <!-- ARTICLE FULL INVESTIGATIVE DOSSIER -->
+          <div id="detail-content" class="story-content space-y-4 text-slate-200 leading-relaxed text-base tracking-normal">
+            <!-- Rendered rich text paragraphs -->
+          </div>
+
+          <!-- CLASSIFIED EVIDENCE FILE -->
+          <div id="evidence-section" class="hidden rounded-2xl bg-noir-900/70 border border-noir-800 p-4 space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-noir-800">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-folder-closed text-ambernoir text-sm"></i>
+                <h3 class="font-cinzel text-xs font-bold uppercase tracking-wider text-slate-200">
+                  Recovered Forensic Evidence & Exhibits
+                </h3>
+              </div>
+              <span class="text-[10px] text-slate-500 font-mono">CHAIN OF CUSTODY LOGGED</span>
+            </div>
+            <div id="evidence-list" class="grid grid-cols-1 gap-2.5 pt-1">
+              <!-- Rendered evidence cards -->
+            </div>
+          </div>
+
+          <!-- INTERACTIVE SUSPECT POLL -->
+          <div id="poll-section" class="rounded-2xl bg-gradient-to-b from-noir-900 to-noir-950 border border-noir-800 p-4 space-y-3 shadow-lg">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-square-poll-vertical text-crimson-500 text-base"></i>
+              <h3 class="font-cinzel text-xs font-bold uppercase tracking-wider text-white" id="poll-question-text">
+                What is Your Prime Theory?
+              </h3>
+            </div>
+            <p class="text-xs text-slate-400">Cast your vote to benchmark your analysis against fellow true crime researchers:</p>
+            
+            <div id="poll-options-container" class="space-y-2 pt-1">
+              <!-- Rendered poll items with dynamic percentage fills -->
+            </div>
+          </div>
+
+          <!-- COMMUNITY SLEUTHS & DISCUSSION -->
+          <div class="rounded-2xl bg-noir-900/80 border border-noir-800 p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between pb-2 border-b border-noir-800">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-comments text-crimson-500 text-sm"></i>
+                <h3 class="font-cinzel text-xs font-bold uppercase tracking-wider text-slate-200">
+                  Sleuth Debrief & Theory Exchange (<span id="comments-count">0</span>)
+                </h3>
+              </div>
+              <span class="text-[10px] text-slate-400">Open Public Investigation</span>
+            </div>
+
+            <form onsubmit="app.submitComment(event)" class="space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input 
+                  id="comment-author"
+                  type="text" 
+                  placeholder="Your investigator handle (e.g. Detective Miller)..." 
+                  required
+                  class="w-full px-3 py-2 rounded-xl bg-noir-950 border border-noir-700 text-xs text-white focus:border-crimson-600 focus:outline-none"
+                >
+                <input 
+                  id="comment-theory"
+                  type="text" 
+                  placeholder="Key theory or suspect name..." 
+                  class="w-full px-3 py-2 rounded-xl bg-noir-950 border border-noir-700 text-xs text-white focus:border-crimson-600 focus:outline-none"
+                >
+              </div>
+              <textarea 
+                id="comment-body"
+                rows="2" 
+                placeholder="Share your forensic hypothesis, overlooked anomaly, or lead..." 
+                required
+                class="w-full p-3 rounded-xl bg-noir-950 border border-noir-700 text-xs text-white focus:border-crimson-600 focus:outline-none resize-none"
+              ></textarea>
+              <div class="flex justify-end">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-medium text-xs flex items-center gap-1.5 shadow-md shadow-crimson-900/30 transition-all">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span>Post Theory</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="comments-list" class="space-y-3 pt-2">
+              <!-- Rendered comments -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right / Sticky Sidebar: Top Cases -->
+        <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+          
+          <!-- Top Cases Box -->
+          <div class="rounded-2xl bg-noir-900 border border-noir-800 overflow-hidden shadow-xl">
+            <div class="p-4 border-b border-noir-800 bg-noir-950/80 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-fire text-crimson-500 text-sm"></i>
+                <h3 class="font-cinzel text-xs font-bold uppercase tracking-wider text-white">
+                  Top Cases
+                </h3>
+              </div>
+              <span class="text-[10px] font-mono text-amber-500 font-bold">Trending</span>
+            </div>
+            
+            <div id="sidebar-top-cases-list" class="divide-y divide-noir-800/80">
+              <!-- Rendered top cases -->
+            </div>
+          </div>
+
+          <!-- Investigator Dispatch Box -->
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-noir-900 to-crimson-950/30 border border-crimson-900/40 space-y-3 shadow-lg">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-bullhorn text-crimson-400"></i>
+              <h4 class="font-cinzel text-xs font-bold text-white uppercase tracking-wider">Cold Case Tip-Off</h4>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Have exclusive leads or insights on an unsolved case? Submit confidential information to our profilers.
+            </p>
+            <button onclick="app.openTipModal()" class="w-full py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-crimson-900/40">
+              <i class="fa-solid fa-pen-to-square"></i>
+              <span>Send Tip-Off</span>
+            </button>
+          </div>
+
+        </aside>
+
+      </div>
+
+      <!-- BOTTOM SECTION: RELATED CASES -->
+      <section id="related-cases-section" class="pt-8 border-t border-noir-800 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-2 h-5 rounded-full bg-crimson-600"></div>
+            <h3 class="font-cinzel text-base sm:text-lg font-bold uppercase tracking-wider text-white">
+              Related Cases
+            </h3>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">Recommended files</span>
+        </div>
+
+        <div id="related-cases-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 items-stretch">
+          <!-- Rendered 2 - 3 related case cards -->
+        </div>
+      </section>
+
+    </article>
+
+    <!-- VIEW 3: BOOKMARKS / SAVED DOSSIERS -->
+    <section id="view-bookmarks" class="hidden space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-noir-800">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-bookmark text-crimson-500"></i>
+          <h2 class="font-cinzel text-base font-bold uppercase tracking-wider text-white">Bookmarked Case Files</h2>
+        </div>
+        <button onclick="app.clearAllBookmarks()" class="text-[11px] text-slate-500 hover:text-crimson-400">Clear All</button>
+      </div>
+
+      <div id="bookmarks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered bookmarks -->
+      </div>
+
+      <div id="bookmarks-empty" class="text-center py-12 text-slate-500">
+        <i class="fa-regular fa-bookmark text-3xl mb-2 block opacity-40"></i>
+        <p class="text-xs">No dossiers saved yet. Tap the bookmark icon on any case to read later.</p>
+      </div>
+    </section>
+
+    <!-- Sleek Noir Footer -->
+    <footer class="mt-16 pt-8 pb-20 md:pb-12 border-t border-noir-800 text-center space-y-3">
+      <div class="flex items-center justify-center gap-2">
+        <i class="fa-solid fa-skull text-crimson-600 text-sm"></i>
+        <span class="font-cinzel text-xs font-bold text-slate-300 tracking-wider">THE COLD DOSSIER</span>
+      </div>
+      <p class="text-[11px] text-slate-500 max-w-sm mx-auto leading-relaxed">
+        Investigative chronicles, forensic archives, and unsolved American criminal mysteries.
+      </p>
+      <div class="flex items-center justify-center gap-4 text-[10px] text-slate-600 font-mono pt-2">
+        <span>© 2026 Archive Records</span>
+        <span>•</span>
+        <a href="/admin" class="hover:text-crimson-400 flex items-center gap-1 transition-colors">
+          <i class="fa-solid fa-user-shield text-[9px]"></i>
+          <span>Investigator HQ (Admin)</span>
+        </a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- MOBILE BOTTOM APP BAR (Hidden on Web/Desktop with md:hidden) -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-noir-950/95 backdrop-blur-lg border-t border-noir-800 flex items-center justify-around h-16 max-w-md mx-auto px-2">
+    <button onclick="app.goHome()" id="nav-btn-home" class="flex flex-col items-center justify-center flex-1 py-1 text-crimson-500 transition-colors">
+      <i class="fa-solid fa-newspaper text-base"></i>
+      <span class="text-[10px] mt-0.5 font-medium">Feed</span>
+    </button>
+    <button onclick="app.filterByIntensity()" id="nav-btn-hot" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-crimson-400 transition-colors">
+      <i class="fa-solid fa-fire-flame-curved text-base"></i>
+      <span class="text-[10px] mt-0.5 font-medium">Intense 🔥</span>
+    </button>
+    
+    <!-- Central Red Tip-Off Button (Submit a Crime Tip) -->
+    <button onclick="app.openTipModal()" class="flex flex-col items-center justify-center -mt-5 bg-gradient-to-tr from-crimson-700 to-crimson-500 text-white w-12 h-12 rounded-full border-4 border-noir-950 shadow-xl shadow-crimson-900/60 active:scale-95 transition-transform" title="Submit a Cold Case Tip">
+      <i class="fa-solid fa-bullhorn text-sm"></i>
+    </button>
+
+    <button onclick="app.openBookmarksView()" id="nav-btn-saved" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-crimson-400 transition-colors relative">
+      <i class="fa-solid fa-bookmark text-base"></i>
+      <span class="text-[10px] mt-0.5 font-medium">Saved</span>
+      <span id="saved-badge" class="hidden absolute top-1 right-5 w-2 h-2 rounded-full bg-crimson-500"></span>
+    </button>
+    <button onclick="app.toggleReaderSettingsModal()" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-crimson-400 transition-colors">
+      <i class="fa-solid fa-sliders text-base"></i>
+      <span class="text-[10px] mt-0.5 font-medium">Reader</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: SUBMIT A CASE TIP / LEAD (Public Reader Feature) -->
+  <div id="modal-tip" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn">
+    <div class="w-full max-w-lg max-h-[92vh] bg-noir-900 border border-noir-700 rounded-t-3xl sm:rounded-2xl flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-noir-800 bg-noir-950">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-bullhorn text-crimson-500"></i>
+          <div>
+            <h3 class="font-cinzel text-sm font-bold uppercase tracking-wider text-white">
+              Cold Case Tip Line
+            </h3>
+            <span class="text-[10px] text-slate-400 font-mono">SUBMIT A LEAD OR SUGGEST A CASE</span>
+          </div>
+        </div>
+        <button onclick="app.closeTipModal()" class="w-8 h-8 rounded-full bg-noir-800 text-slate-400 hover:text-white flex items-center justify-center text-sm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <form id="tip-form" onsubmit="app.handleTipSubmit(event)" class="p-5 overflow-y-auto space-y-4 text-xs">
+        <div class="p-3 rounded-xl bg-crimson-950/40 border border-crimson-900/50 text-slate-300 text-[11px] leading-relaxed">
+          🚨 <strong>Know of an unresolved mystery or forgotten homicide?</strong> Tip off our investigative team. All leads are reviewed for upcoming documentary dossiers.
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Case Name / Subject (*)</label>
+          <input 
+            id="tip-title" 
+            type="text" 
+            required 
+            placeholder="e.g. The Disappearance of Maura Murray, Hinterkaifeck..."
+            class="w-full p-2.5 rounded-xl bg-noir-950 border border-noir-700 text-white focus:border-crimson-500 focus:outline-none"
+          >
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Location & Year</label>
+          <input 
+            id="tip-location" 
+            type="text" 
+            placeholder="e.g. Haverhill, New Hampshire (2004)"
+            class="w-full p-2.5 rounded-xl bg-noir-950 border border-noir-700 text-white focus:border-crimson-500 focus:outline-none"
+          >
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Case Lead & Key Mysteries (*)</label>
+          <textarea 
+            id="tip-details" 
+            rows="4" 
+            required 
+            placeholder="What makes this case so chilling or perplexing? Describe the crucial clues, anomalies, or theories..."
+            class="w-full p-2.5 rounded-xl bg-noir-950 border border-noir-700 text-white focus:border-crimson-500 focus:outline-none resize-none leading-relaxed"
+          ></textarea>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Reference Links / News Articles (Optional)</label>
+          <input 
+            id="tip-links" 
+            type="url" 
+            placeholder="https://..."
+            class="w-full p-2.5 rounded-xl bg-noir-950 border border-noir-700 text-white focus:border-crimson-500 focus:outline-none"
+          >
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Your Alias / Handle</label>
+            <input 
+              id="tip-submitter" 
+              type="text" 
+              placeholder="Anonymous Sleuth"
+              class="w-full p-2.5 rounded-xl bg-noir-950 border border-noir-700 text-white focus:border-crimson-500 focus:outline-none"
+            >
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Email (Optional)</label>
+            <input 
+              id="tip-email" 
+              type="email" 
+              placeholder="For follow-up questions"
+              class="w-full p-2.5 rounded-xl bg-noir-950 border border-noir-700 text-white focus:border-crimson-500 focus:outline-none"
+            >
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-crimson-700 to-crimson-600 hover:from-crimson-600 hover:to-crimson-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-crimson-900/40 active:scale-98 transition-all">
+            <i class="fa-solid fa-paper-plane mr-1.5"></i>
+            TRANSMIT CASE LEAD
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: READER CUSTOMIZATION SETTINGS -->
+  <div id="modal-reader-settings" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn" onclick="if(event.target === this) app.toggleReaderSettingsModal()">
+    <div class="w-full max-w-sm bg-noir-900 border border-noir-700 rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-noir-800">
+        <h4 class="font-cinzel text-xs font-bold uppercase tracking-wider text-white">Reader Preferences</h4>
+        <button onclick="app.toggleReaderSettingsModal()" class="text-slate-400 hover:text-white text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Font Size Selector -->
+      <div>
+        <label class="block text-slate-400 text-xs mb-1.5 font-medium">Text Scale:</label>
+        <div class="grid grid-cols-4 gap-2">
+          <button onclick="app.setFontSize('sm')" class="py-1.5 rounded-lg bg-noir-950 border border-noir-700 text-slate-300 text-xs font-bold hover:border-crimson-500">Small</button>
+          <button onclick="app.setFontSize('base')" class="py-1.5 rounded-lg bg-noir-950 border border-crimson-600 text-crimson-400 text-sm font-bold">Standard</button>
+          <button onclick="app.setFontSize('lg')" class="py-1.5 rounded-lg bg-noir-950 border border-noir-700 text-slate-300 text-base font-bold hover:border-crimson-500">Large</button>
+          <button onclick="app.setFontSize('xl')" class="py-1.5 rounded-lg bg-noir-950 border border-noir-700 text-slate-300 text-lg font-bold hover:border-crimson-500">XL</button>
+        </div>
+      </div>
+
+      <!-- Font Family Selector -->
+      <div>
+        <label class="block text-slate-400 text-xs mb-1.5 font-medium">Typography Style:</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="app.setFontFamily('serif')" class="py-2 rounded-lg bg-noir-950 border border-noir-700 text-slate-300 font-serif text-xs hover:border-crimson-500">
+            Editorial Serif (Merriweather)
+          </button>
+          <button onclick="app.setFontFamily('sans')" class="py-2 rounded-lg bg-noir-950 border border-noir-700 text-slate-300 font-sans text-xs hover:border-crimson-500">
+            Clean Modern (Inter)
+          </button>
+        </div>
+      </div>
+
+      <!-- Color Palette Theme Selector (Black & White Only) -->
+      <div>
+        <label class="block text-slate-400 text-xs mb-1.5 font-medium">Display Theme Mode:</label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="theme-btn-black" onclick="app.setTheme('black')" class="py-2.5 px-3 rounded-xl bg-black border-2 border-crimson-600 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-all">
+            <span class="w-3.5 h-3.5 rounded-full bg-black border border-zinc-700 flex items-center justify-center">
+              <i class="fa-solid fa-moon text-[9px] text-crimson-500"></i>
+            </span>
+            <span>Black (Dark)</span>
+          </button>
+          <button id="theme-btn-white" onclick="app.setTheme('white')" class="py-2.5 px-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-all hover:border-crimson-500">
+            <span class="w-3.5 h-3.5 rounded-full bg-white border border-slate-300 flex items-center justify-center">
+              <i class="fa-solid fa-sun text-[9px] text-amber-500"></i>
+            </span>
+            <span>White (Light)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-noir-900/95 border border-crimson-600 text-white text-xs shadow-2xl flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none translate-y-[-20px]">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-crimson-500"></i>
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    class CrimePortalApp {
+      constructor() {
+        this.cases = [];
+        this.allCases = [];
+        this.categories = [];
+        this.currentCategory = "All Cases";
+        this.currentSort = "newest";
+        this.searchQuery = "";
+        this.currentCaseId = null;
+        this.currentCaseData = null;
+        this.bookmarks = JSON.parse(localStorage.getItem('crime_bookmarks') || '[]');
+        
+        // Advanced Audio Narration Engine State
+        this.isPlayingAudio = false;
+        this.isPausedAudio = false;
+        this.audioChunks = [];
+        this.currentChunkIndex = 0;
+        this.audioElapsedSeconds = 0;
+        this.audioTotalSeconds = 0;
+        this.progressTickerInterval = null;
+        this.selectedVoiceStyle = localStorage.getItem('crime_voice_style') || 'noir';
+        
+        this.init();
+      }
+
+      async init() {
+        this.checkAdminSession();
+        this.setupReadingProgressBar();
+        await this.loadCategories();
+        await this.loadCases();
+        this.updateSavedBadge();
+        
+        const savedTheme = localStorage.getItem('crime_theme') || 'black';
+        this.setTheme(savedTheme === 'white' ? 'white' : 'black');
+        const savedFont = localStorage.getItem('crime_font') || 'sans';
+        this.setFontFamily(savedFont);
+        const savedSize = localStorage.getItem('crime_size') || 'base';
+        this.setFontSize(savedSize);
+
+        // Preload SpeechSynthesis voices asynchronously so they are ready instantly
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.onvoiceschanged = () => {
+            window.speechSynthesis.getVoices();
+          };
+          window.speechSynthesis.getVoices();
+        }
+      }
+
+      checkAdminSession() {
+        const token = localStorage.getItem('cold_dossier_admin_token');
+        const badge = document.getElementById('admin-badge-link');
+        if (token && badge) {
+          badge.classList.remove('hidden');
+        }
+      }
+
+      setupReadingProgressBar() {
+        window.addEventListener('scroll', () => {
+          const article = document.getElementById('view-article');
+          if (!article.classList.contains('hidden')) {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / (docHeight || 1)) * 100;
+            document.getElementById('reading-progress').style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+          } else {
+            document.getElementById('reading-progress').style.width = '0%';
+          }
+        });
+      }
+
+      async loadCategories() {
+        try {
+          const res = await fetch('/api/categories');
+          this.categories = await res.json();
+          this.renderCategories();
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      renderCategories() {
+        const container = document.getElementById('categories-container');
+        container.innerHTML = this.categories.map(c => {
+          const isActive = c.name === this.currentCategory;
+          return `
+            <button 
+              onclick="app.filterByCategory('${c.name}')"
+              class="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all ${
+                isActive 
+                  ? 'bg-crimson-600 text-white shadow-lg shadow-crimson-900/50 ring-1 ring-crimson-400' 
+                  : 'bg-noir-900 hover:bg-noir-850 hover:text-white text-slate-300 border border-noir-800'
+              }"
+            >
+              <i class="fa-solid ${c.icon} text-xs sm:text-sm ${isActive ? 'text-white' : 'text-crimson-500'}"></i>
+              <span>${c.name}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      async loadCases() {
+        try {
+          if (!this.allCases || this.allCases.length === 0) {
+            const allRes = await fetch('/api/cases');
+            this.allCases = await allRes.json();
+          }
+
+          let url = `/api/cases?sort=${this.currentSort}`;
+          if (this.currentCategory !== "All Cases") {
+            url += `&category=${encodeURIComponent(this.currentCategory)}`;
+          }
+          if (this.searchQuery) {
+            url += `&q=${encodeURIComponent(this.searchQuery)}`;
+          }
+
+          const res = await fetch(url);
+          this.cases = await res.json();
+          if (this.currentCategory === "All Cases" && !this.searchQuery) {
+            this.allCases = [...this.cases];
+          }
+
+          this.renderCases();
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      // Unified Intensity Helpers (Standardized Across Cards & Reader)
+      getIntensityInfo(level) {
+        const lvl = parseInt(level) || 4;
+        let text = "High";
+        let badgeClass = "bg-amber-950/40 text-amber-400 border-amber-800/50";
+        if (lvl >= 5) {
+          text = "Critical";
+          badgeClass = "bg-crimson-950/60 text-crimson-400 border-crimson-800/60";
+        } else if (lvl === 4) {
+          text = "High";
+          badgeClass = "bg-amber-950/40 text-amber-400 border-amber-800/50";
+        } else if (lvl === 3) {
+          text = "Moderate";
+          badgeClass = "bg-yellow-950/40 text-yellow-400 border-yellow-800/50";
+        } else {
+          text = "Low";
+          badgeClass = "bg-noir-800 text-slate-300 border-noir-700";
+        }
+        return {
+          level: lvl,
+          text: text,
+          badgeClass: badgeClass
+        };
+      }
+
+      getIntensityCompact(level) {
+        const info = this.getIntensityInfo(level);
+        return `<span class="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] font-semibold ${info.level >= 5 ? 'text-crimson-400' : 'text-amber-400'}"><i class="fa-solid fa-fire text-[10px]"></i> Intensity: ${info.level}/5 • ${info.text}</span>`;
+      }
+
+      getIntensityBadge(level) {
+        const info = this.getIntensityInfo(level);
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border ${info.badgeClass}"><i class="fa-solid fa-triangle-exclamation text-[9px]"></i> Intensity: ${info.level}/5 • ${info.text}</span>`;
+      }
+
+      renderCases() {
+        const grid = document.getElementById('cases-grid');
+        const hero = document.getElementById('hero-featured');
+        const countBadge = document.getElementById('case-count-badge');
+        const emptyState = document.getElementById('empty-state');
+
+        countBadge.innerText = this.cases.length;
+
+        if (this.cases.length === 0) {
+          grid.innerHTML = '';
+          hero.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+
+        // Hero Featured Card
+        if (this.currentCategory === "All Cases" && !this.searchQuery && this.cases.length > 0) {
+          const first = this.cases[0];
+          hero.classList.remove('hidden');
+          hero.innerHTML = `
+            <div class="relative h-64 sm:h-80 md:h-96 w-full overflow-hidden hero-featured-card">
+              <img src="${first.banner_url || 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80'}" alt="${first.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
+              
+              <div class="absolute top-3 sm:top-4 left-3 sm:left-4 flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded bg-crimson-600 !text-white font-black text-[10px] tracking-wider uppercase flex items-center gap-1.5 shadow-lg shadow-crimson-900/60 animate-pulse">
+                  <i class="fa-solid fa-fire text-white"></i> FEATURED DOSSIER
+                </span>
+                <span class="classified-stamp text-[10px] bg-black/85 !text-crimson-400 border-crimson-600">${first.case_code || 'CASE-LEAD'}</span>
+              </div>
+
+              <div class="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 space-y-2 hero-overlay-content">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                  <span class="px-2 py-0.5 rounded bg-black/80 text-white border border-zinc-700 font-bold">${first.category}</span>
+                  <span class="text-zinc-300">•</span>
+                  <span class="text-white font-bold">⏱️ ${first.read_time} min read</span>
+                  <span class="text-zinc-300">•</span>
+                  ${this.getIntensityCompact(first.intensity_level)}
+                </div>
+                <h3 class="font-title text-xl sm:text-2xl md:text-3xl font-extrabold !text-white leading-tight max-w-4xl" style="color: #ffffff !important; text-shadow: 0 2px 8px rgba(0,0,0,0.95), 0 0 20px rgba(0,0,0,0.85) !important;">
+                  ${first.title}
+                </h3>
+                <p class="text-xs sm:text-sm !text-zinc-100 line-clamp-2 font-serif opacity-95 hidden sm:block max-w-3xl leading-relaxed" style="color: #f4f4f5 !important; text-shadow: 0 1px 4px rgba(0,0,0,0.95) !important;">
+                  ${first.excerpt}
+                </p>
+                <div class="flex items-center justify-between pt-2 border-t border-zinc-700/80 text-[11px] sm:text-xs text-zinc-200" style="color: #e4e4e7 !important; text-shadow: 0 1px 3px rgba(0,0,0,0.9) !important;">
+                  <span style="color: #e4e4e7 !important;">Filed by <strong class="!text-white" style="color: #ffffff !important;">${first.author}</strong></span>
+                  <div class="flex items-center gap-3.5 font-mono text-zinc-200" style="color: #e4e4e7 !important;">
+                    <span title="${first.views} views"><i class="fa-regular fa-eye mr-1 text-zinc-300"></i>${first.views.toLocaleString()}</span>
+                    <span title="${first.likes} likes"><i class="fa-regular fa-heart mr-1 text-crimson-500"></i>${first.likes.toLocaleString()}</span>
+                    <button onclick="event.stopPropagation(); app.toggleBookmarkById(${first.id})" class="text-zinc-200 hover:text-crimson-500 transition-colors p-1" title="Save dossier">
+                      <i class="${this.isBookmarked(first.id) ? 'fa-solid fa-bookmark text-crimson-500' : 'fa-regular fa-bookmark'}"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          hero.onclick = () => this.openCaseDetail(first.id);
+        } else {
+          hero.classList.add('hidden');
+        }
+
+        const feedCases = (this.currentCategory === "All Cases" && !this.searchQuery && this.cases.length > 1) 
+          ? this.cases.slice(1) 
+          : this.cases;
+
+        grid.innerHTML = feedCases.map(c => `
+          <div onclick="app.openCaseDetail(${c.id})" class="h-full flex flex-col justify-between rounded-2xl overflow-hidden bg-noir-900 border border-noir-800 hover:border-crimson-900/70 hover:shadow-xl hover:shadow-crimson-950/20 transition-all duration-300 card-crime-hover cursor-pointer group">
+            
+            <!-- Card Image -->
+            <div class="relative aspect-[16/9] w-full overflow-hidden bg-noir-950">
+              <img src="${c.banner_url || 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80'}" alt="${c.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-noir-900 via-transparent to-transparent opacity-90"></div>
+              
+              <div class="absolute top-2.5 left-2.5">
+                <span class="classified-stamp text-[9px] bg-noir-950/80">${c.case_code || 'CASE-FILE'}</span>
+              </div>
+              <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-noir-950/80 text-[10px] text-slate-300 font-mono border border-noir-800">
+                ⏱️ ${c.read_time} min
+              </div>
+            </div>
+
+            <!-- Card Body (Equal Height Flex Column) -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+              <!-- Top Metadata & Title/Excerpt -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-[11px] gap-2">
+                  <span class="text-crimson-400 font-bold uppercase tracking-wider font-mono text-[10px]">${c.category}</span>
+                  ${this.getIntensityCompact(c.intensity_level)}
+                </div>
+                <h4 class="font-title text-base sm:text-lg font-bold text-white group-hover:text-crimson-400 transition-colors leading-snug line-clamp-2 min-h-[2.85rem]">
+                  ${c.title}
+                </h4>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed font-sans">
+                  ${c.excerpt}
+                </p>
+              </div>
+
+              <!-- Card Footer: Author + Views & Likes (Synchronized with Featured Card) -->
+              <div class="mt-4 pt-3 border-t border-noir-800 flex items-center justify-between text-[11px] text-slate-400">
+                <div class="flex items-center gap-1.5 truncate max-w-[50%]">
+                  <span class="text-slate-500 font-mono text-[10px]">By</span>
+                  <span class="text-slate-300 font-medium truncate">${c.author || 'Investigator'}</span>
+                </div>
+                <div class="flex items-center gap-3 font-mono text-[11px] text-slate-400 flex-shrink-0">
+                  <span title="${c.views} views"><i class="fa-regular fa-eye mr-1 text-slate-400"></i>${c.views.toLocaleString()}</span>
+                  <span title="${c.likes} likes"><i class="fa-regular fa-heart mr-1 text-crimson-500"></i>${c.likes.toLocaleString()}</span>
+                  <button onclick="event.stopPropagation(); app.toggleBookmarkById(${c.id})" class="text-slate-400 hover:text-crimson-500 transition-colors p-1 -mr-1" title="Save dossier">
+                    <i class="${this.isBookmarked(c.id) ? 'fa-solid fa-bookmark text-crimson-500' : 'fa-regular fa-bookmark'}"></i>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `).join('');
+      }
+
+      async openCaseDetail(id) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        this.currentCaseId = id;
+        
+        try {
+          if (!this.allCases || this.allCases.length === 0) {
+            const allRes = await fetch('/api/cases');
+            this.allCases = await allRes.json();
+          }
+
+          const res = await fetch(`/api/cases/${id}`);
+          if (!res.ok) throw new Error("Case file not found");
+          const data = await res.json();
+          this.currentCaseData = data;
+          this.renderCaseDetail(data);
+
+          document.getElementById('view-feed').classList.add('hidden');
+          document.getElementById('view-bookmarks').classList.add('hidden');
+          document.getElementById('view-article').classList.remove('hidden');
+
+          this.updateDetailBookmarkIcon();
+          this.stopAudioNarration();
+        } catch (e) {
+          this.showToast("Error loading case dossier", "error");
+        }
+      }
+
+      renderCaseDetail(caseItem) {
+        document.getElementById('detail-code').innerText = caseItem.case_code || 'CASE-ARCHIVE';
+        document.getElementById('detail-category').innerText = caseItem.category;
+        document.getElementById('detail-intensity').innerHTML = this.getIntensityBadge(caseItem.intensity_level);
+        document.getElementById('detail-readtime').innerHTML = `<i class="fa-regular fa-clock mr-1"></i>${caseItem.read_time || 5} min read`;
+        document.getElementById('detail-title').innerText = caseItem.title;
+        document.getElementById('detail-author').innerText = caseItem.author || 'Senior Profiler';
+        document.getElementById('detail-date').innerText = caseItem.created_at || 'Archived File';
+        document.getElementById('detail-views').innerText = caseItem.views;
+        document.getElementById('detail-likes').innerText = caseItem.likes;
+        document.getElementById('detail-banner').src = caseItem.banner_url || 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80';
+        
+        // Initialize Audio Player UI for current dossier
+        const curTimeEl = document.getElementById('audio-current-time');
+        const totalTimeEl = document.getElementById('audio-total-time');
+        const slider = document.getElementById('audio-seek-slider');
+        const audioStatus = document.getElementById('audio-status-text');
+        const voiceSelect = document.getElementById('audio-voice-select');
+        if (curTimeEl) curTimeEl.innerText = '00:00';
+        if (totalTimeEl) totalTimeEl.innerText = this.formatAudioTime((caseItem.read_time || 15) * 60);
+        if (slider) slider.value = 0;
+        if (audioStatus) audioStatus.innerText = 'Listen to full case investigation';
+        if (voiceSelect) voiceSelect.value = this.selectedVoiceStyle || 'noir';
+
+        const bannerTitleText = document.getElementById('detail-banner-title-text');
+        const bannerSource = document.getElementById('detail-banner-source');
+        if (bannerTitleText && bannerSource) {
+          let bCaption = "FORENSIC ARCHIVAL EVIDENCE PHOTOGRAPHY";
+          let bSource = "OFFICIAL POLICE ARCHIVE";
+          if (caseItem.case_code === 'CASE-GSK-1976') {
+            bCaption = "Nighttime Prowler Stalking California Suburb (1976)";
+            bSource = "Sacramento Sheriff Archival Casefile / Forensic Reconstruction";
+          } else if (caseItem.case_code === 'CASE-JBR-1996') {
+            bCaption = "The 710 15th Street Estate Under Winter Snowstorm (Boulder, CO)";
+            bSource = "Forensic Scene Reconstruction / Historical Documentation";
+          } else if (caseItem.case_code === 'CASE-DELPHI-2024') {
+            bCaption = "Monon High Bridge Abandoned Railroad Trestle (Delphi, IN)";
+            bSource = "Indiana State Police Investigative File / Scene Documentation";
+          } else if (caseItem.case_code === 'CASE-TYL-1982') {
+            bCaption = "Chicago Tribune Street Newsstand Announces Tylenol Recall (Oct 1982)";
+            bSource = "Associated Press & Chicago Tribune Historical Archive";
+          } else if (caseItem.case_code === 'CASE-LISK-2025') {
+            bCaption = "Ocean Parkway Coastal Highway Crime Scene Search Perimeter (Long Island, NY)";
+            bSource = "Suffolk County Police Department & FBI Evidence Archive";
+          } else if (caseItem.case_code === 'CASE-IDAHO-2025') {
+            bCaption = "USMC Ka-Bar Combat Knife and Snapped Leather Sheath Exhibit";
+            bSource = "Forensic Ballistics & Weapon Analysis Crime Lab Exhibit";
+          } else if (caseItem.case_code === 'CASE-ZOD-1969') {
+            bCaption = "San Francisco Police Crime Scene at Washington & Cherry: Paul Stine Yellow Cab";
+            bSource = "San Francisco Police Department Homicide Division Archive";
+          } else if (caseItem.case_code === 'CASE-DBC-1971') {
+            bCaption = "Northwest Orient Boeing 727 Aft Airstairs Deployed Post-Hijacking (Reno Airport)";
+            bSource = "Federal Bureau of Investigation NORJAK Evidence Archive";
+          } else if (caseItem.case_code === 'CASE-MEN-2025') {
+            bCaption = "Lyle & Erik Menendez Official State Prison Portrait (2023)";
+            bSource = "California Department of Corrections & Rehabilitation Archive";
+          } else if (caseItem.case_code === 'CASE-MUR-2025') {
+            bCaption = "Historic Colleton County Courthouse in Walterboro (Scene of Murdaugh Trial)";
+            bSource = "South Carolina Judicial Branch & SLED Trial Archive";
+          } else if (caseItem.case_code === 'CASE-BD-1947') {
+            bCaption = "Official LAPD Missing Persons Identification Bulletin Photo of Elizabeth Short (Jan 1947)";
+            bSource = "Los Angeles Police Department Historical Homicide Archive";
+          } else if (caseItem.case_code === 'CASE-JTR-1888') {
+            bCaption = "Historic Mitre Square in the City of London (Eddowes Crime Scene, Sept 1888)";
+            bSource = "Metropolitan Police & City of London Police Records";
+          } else if (caseItem.case_code === 'CASE-BUN-1978') {
+            bCaption = "Official FBI Ten Most Wanted Fugitive Poster for Theodore Robert Bundy";
+            bSource = "Federal Bureau of Investigation Identification Division";
+          } else if (caseItem.case_code === 'CASE-GAC-1978') {
+            bCaption = "John Wayne Gacy Official Cook County Sheriff Booking Photo (Dec 1978)";
+            bSource = "Cook County Sheriff's Police Department Archive";
+          } else if (caseItem.case_code === 'CASE-DAH-1991') {
+            bCaption = "Jeffrey Dahmer Official Law Enforcement Booking Photograph (1978)";
+            bSource = "Historical Law Enforcement & Judicial Photographic Archive";
+          }
+          bannerTitleText.innerText = bCaption;
+          bannerSource.innerText = bSource;
+        }
+
+        document.getElementById('detail-excerpt').innerText = caseItem.excerpt;
+
+        const contentContainer = document.getElementById('detail-content');
+        contentContainer.innerHTML = this.formatStoryContent(caseItem.content);
+
+        const timelineSection = document.getElementById('timeline-section');
+        const timelineList = document.getElementById('timeline-list');
+        if (caseItem.timeline && caseItem.timeline.length > 0) {
+          timelineSection.classList.remove('hidden');
+          timelineList.innerHTML = caseItem.timeline.map(t => `
+            <div class="relative group">
+              <span class="absolute -left-[27px] top-1.5 w-3.5 h-3.5 rounded-full bg-crimson-600 border-2 border-noir-900 ring-2 ring-crimson-900/60"></span>
+              <div class="text-xs font-mono font-bold text-crimson-400">${t.time}</div>
+              <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">${t.event}</p>
+            </div>
+          `).join('');
+        } else {
+          timelineSection.classList.add('hidden');
+        }
+
+        const evidenceSection = document.getElementById('evidence-section');
+        const evidenceList = document.getElementById('evidence-list');
+        if (caseItem.evidence && caseItem.evidence.length > 0) {
+          evidenceSection.classList.remove('hidden');
+          evidenceList.innerHTML = caseItem.evidence.map((ev, idx) => `
+            <div class="p-3 rounded-xl bg-noir-950 border border-noir-800 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-noir-900 border border-noir-700 flex items-center justify-center text-amber-500 text-sm flex-shrink-0 mt-0.5">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </div>
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-xs font-bold text-white">${ev.title}</h4>
+                  ${ev.classified ? '<span class="text-[9px] px-1.5 py-0.2 rounded bg-crimson-950 text-crimson-400 font-mono border border-crimson-900">KEY EXHIBIT</span>' : ''}
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">${ev.desc}</p>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          evidenceSection.classList.add('hidden');
+        }
+
+        this.renderPoll(caseItem);
+        this.renderComments(caseItem.comments || []);
+        this.renderSidebarTopCases(caseItem.id);
+        this.renderRelatedCases(caseItem);
+      }
+
+      renderSidebarTopCases(currentId) {
+        const container = document.getElementById('sidebar-top-cases-list');
+        if (!container) return;
+        
+        // Show top 5 cases sorted by views
+        const pool = (this.allCases && this.allCases.length > 0) ? this.allCases : this.cases;
+        const topCases = pool
+          .filter(c => Number(c.id) !== Number(currentId))
+          .sort((a, b) => (b.views || 0) - (a.views || 0))
+          .slice(0, 5);
+
+        if (topCases.length === 0) {
+          container.innerHTML = `<div class="p-4 text-xs text-slate-500 text-center">No other dossiers found.</div>`;
+          return;
+        }
+
+        container.innerHTML = topCases.map((c, idx) => `
+          <div onclick="app.openCaseDetail(${c.id})" class="p-3.5 flex items-start gap-3 hover:bg-noir-850/80 transition-colors cursor-pointer group">
+            <span class="w-5 h-5 rounded flex-shrink-0 flex items-center justify-center text-[10px] font-mono font-black ${
+              idx === 0 ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' :
+              idx === 1 ? 'bg-slate-700/40 text-slate-300 border border-slate-600/40' :
+              idx === 2 ? 'bg-amber-900/30 text-amber-600 border border-amber-800/30' :
+              'bg-noir-800 text-slate-400'
+            }">
+              #${idx + 1}
+            </span>
+            <img src="${c.banner_url || 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=300&q=80'}" alt="${c.title}" class="w-14 h-14 rounded-xl object-cover bg-noir-950 flex-shrink-0">
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center gap-1.5 text-[10px]">
+                <span class="text-crimson-400 font-bold uppercase font-mono truncate">${c.category}</span>
+                <span class="text-slate-500">•</span>
+                <span class="text-slate-400 font-mono">${c.read_time}m</span>
+              </div>
+              <h4 class="text-xs font-bold text-white group-hover:text-crimson-400 transition-colors line-clamp-2 leading-snug">
+                ${c.title}
+              </h4>
+              <div class="flex items-center gap-2.5 text-[10px] text-slate-400 font-mono">
+                <span><i class="fa-regular fa-eye mr-0.5"></i>${c.views.toLocaleString()}</span>
+                <span><i class="fa-regular fa-heart mr-0.5 text-crimson-500"></i>${c.likes.toLocaleString()}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderRelatedCases(currentCase) {
+        const grid = document.getElementById('related-cases-grid');
+        const section = document.getElementById('related-cases-section');
+        if (!grid || !section) return;
+
+        // Show exactly 5 related cases in the archive
+        const pool = (this.allCases && this.allCases.length > 0) ? this.allCases : this.cases;
+        const targetCases = pool
+          .filter(c => Number(c.id) !== Number(currentCase.id))
+          .slice(0, 5);
+
+        if (targetCases.length === 0) {
+          section.classList.add('hidden');
+          return;
+        }
+
+        section.classList.remove('hidden');
+
+        grid.innerHTML = targetCases.map(c => `
+          <div onclick="app.openCaseDetail(${c.id})" class="h-full flex flex-col justify-between rounded-2xl overflow-hidden bg-noir-900 border border-noir-800 hover:border-crimson-900/70 hover:shadow-xl hover:shadow-crimson-950/20 transition-all duration-300 card-crime-hover cursor-pointer group">
+            
+            <!-- Card Image -->
+            <div class="relative aspect-[16/9] w-full overflow-hidden bg-noir-950">
+              <img src="${c.banner_url || 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80'}" alt="${c.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-noir-900 via-transparent to-transparent opacity-90"></div>
+              
+              <div class="absolute top-2.5 left-2.5">
+                <span class="classified-stamp text-[9px] bg-noir-950/80">${c.case_code || 'CASE-FILE'}</span>
+              </div>
+              <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-noir-950/80 text-[10px] text-slate-300 font-mono border border-noir-800">
+                ⏱️ ${c.read_time} min
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] gap-2">
+                  <span class="text-crimson-400 font-bold uppercase tracking-wider font-mono text-[10px]">${c.category}</span>
+                  ${this.getIntensityCompact(c.intensity_level)}
+                </div>
+                <h4 class="font-title text-sm sm:text-base font-bold text-white group-hover:text-crimson-400 transition-colors leading-snug line-clamp-2 min-h-[2.6rem]">
+                  ${c.title}
+                </h4>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed font-sans">
+                  ${c.excerpt}
+                </p>
+              </div>
+
+              <!-- Card Footer -->
+              <div class="mt-3 pt-2.5 border-t border-noir-800 flex items-center justify-between text-[11px] text-slate-400">
+                <div class="flex items-center gap-1.5 truncate max-w-[50%]">
+                  <span class="text-slate-500 font-mono text-[10px]">By</span>
+                  <span class="text-slate-300 font-medium truncate">${c.author || 'Investigator'}</span>
+                </div>
+                <div class="flex items-center gap-3 font-mono text-[11px] text-slate-400 flex-shrink-0">
+                  <span title="${c.views} views"><i class="fa-regular fa-eye mr-1 text-slate-400"></i>${c.views.toLocaleString()}</span>
+                  <span title="${c.likes} likes"><i class="fa-regular fa-heart mr-1 text-crimson-500"></i>${c.likes.toLocaleString()}</span>
+                  <button onclick="event.stopPropagation(); app.toggleBookmarkById(${c.id})" class="text-slate-400 hover:text-crimson-500 transition-colors p-1 -mr-1" title="Save dossier">
+                    <i class="${this.isBookmarked(c.id) ? 'fa-solid fa-bookmark text-crimson-500' : 'fa-regular fa-bookmark'}"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      formatStoryContent(text) {
+        if (!text) return '';
+        const lines = text.trim().split('\n');
+        let html = '';
+        let inBlockquote = false;
+
+        const parseInline = (s) => {
+          if (!s) return '';
+          let out = s.replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold story-strong">$1</strong>');
+          out = out.replace(/\*(.+?)\*/g, '<em class="italic story-italic">$1</em>');
+          return out;
+        };
+
+        for (let line of lines) {
+          let trimmed = line.trim();
+          if (!trimmed) {
+            if (inBlockquote) { html += '</blockquote>'; inBlockquote = false; }
+            continue;
+          }
+
+          // Check for markdown image: ![Caption | Source](url)
+          const imgMatch = trimmed.match(/^!\[(.*?)\]\((.*?)\)$/);
+          if (imgMatch) {
+            if (inBlockquote) { html += '</blockquote>'; inBlockquote = false; }
+            let rawCaption = imgMatch[1];
+            let imgUrl = imgMatch[2];
+            let captionText = rawCaption;
+            let sourceText = 'ARCHIVAL DOCUMENTARY PHOTOGRAPHY';
+
+            if (rawCaption.includes('|')) {
+              const parts = rawCaption.split('|');
+              captionText = parts[0].trim();
+              sourceText = parts.slice(1).join('|').trim();
+            }
+
+            html += `
+              <figure class="my-6 rounded-2xl overflow-hidden border border-noir-800 bg-noir-950 shadow-2xl">
+                <div class="relative w-full max-h-[500px] overflow-hidden bg-black flex items-center justify-center">
+                  <img src="${imgUrl}" alt="${captionText}" class="w-full h-auto object-cover max-h-[500px]" loading="lazy">
+                </div>
+                <figcaption class="px-4 py-2.5 text-xs text-slate-300 bg-noir-900 border-t border-noir-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                  <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-camera text-crimson-500 text-xs flex-shrink-0"></i>
+                    <span class="font-medium">${captionText}</span>
+                  </div>
+                  <span class="text-[10px] text-crimson-400 font-mono tracking-wider uppercase bg-noir-950 px-2 py-0.5 rounded border border-noir-800 flex-shrink-0">${sourceText}</span>
+                </figcaption>
+              </figure>
+            `;
+            continue;
+          }
+
+          if (trimmed.startsWith('<figure') || trimmed.startsWith('<div') || trimmed.startsWith('<img')) {
+            if (inBlockquote) { html += '</blockquote>'; inBlockquote = false; }
+            html += trimmed;
+            continue;
+          }
+
+          if (trimmed.startsWith('### ')) {
+            if (inBlockquote) { html += '</blockquote>'; inBlockquote = false; }
+            html += `<h3 class="font-title text-lg md:text-xl font-bold pt-5 pb-1 text-crimson-500 border-b border-noir-800">${parseInline(trimmed.substring(4))}</h3>`;
+          } else if (trimmed.startsWith('## ')) {
+            if (inBlockquote) { html += '</blockquote>'; inBlockquote = false; }
+            html += `<h2 class="font-title text-xl md:text-2xl font-bold pt-5 pb-1 border-b border-noir-800">${parseInline(trimmed.substring(3))}</h2>`;
+          } else if (trimmed.startsWith('> ')) {
+            if (!inBlockquote) {
+              html += `<blockquote class="p-4 my-3 rounded-xl bg-noir-900/90 border-l-4 border-crimson-500 italic text-sm md:text-base shadow-sm">`;
+              inBlockquote = true;
+            }
+            html += `<p class="my-1">${parseInline(trimmed.substring(2))}</p>`;
+          } else if (trimmed.startsWith('* ') || trimmed.startsWith('- ') || /^\d+\.\s+/.test(trimmed)) {
+            if (inBlockquote) { html += '</blockquote>'; inBlockquote = false; }
+            let isOrdered = /^\d+\.\s+/.test(trimmed);
+            let numMatch = trimmed.match(/^(\d+\.)\s+/);
+            let rawItem = isOrdered ? trimmed.replace(/^\d+\.\s+/, '') : trimmed.substring(2);
+            let bulletSymbol = isOrdered 
+              ? `<span class="text-crimson-500 font-mono font-bold text-sm leading-none mt-1">${numMatch[1]}</span>` 
+              : `<span class="text-crimson-500 font-bold text-lg leading-none mt-0.5">•</span>`;
+            let formattedItem = parseInline(rawItem);
+            html += `
+              <div class="story-bullet flex items-start gap-3 my-2 text-sm md:text-base leading-relaxed">
+                ${bulletSymbol}
+                <span class="story-bullet-text flex-1">${formattedItem}</span>
+              </div>
+            `;
+          } else {
+            if (inBlockquote) { html += '</blockquote>'; inBlockquote = false; }
+            let formatted = parseInline(trimmed);
+            html += `<p class="my-3 leading-relaxed text-sm md:text-base">${formatted}</p>`;
+          }
+        }
+        if (inBlockquote) { html += '</blockquote>'; }
+        return html;
+      }
+
+      renderPoll(caseItem) {
+        const questionText = document.getElementById('poll-question-text');
+        const container = document.getElementById('poll-options-container');
+        questionText.innerText = caseItem.poll_question || 'What is Your Prime Theory?';
+
+        const options = caseItem.poll_options || [];
+        const totalVotes = options.reduce((sum, opt) => sum + (opt.votes || 0), 0) || 1;
+
+        container.innerHTML = options.map((opt, idx) => {
+          const pct = Math.round(((opt.votes || 0) / totalVotes) * 100);
+          return `
+            <div onclick="app.votePoll(${idx})" class="p-3 rounded-xl bg-noir-950 border border-noir-800 hover:border-crimson-600/70 transition-all cursor-pointer relative overflow-hidden group">
+              <div class="absolute inset-y-0 left-0 bg-crimson-950/40 rounded-xl transition-all duration-700" style="width: ${pct}%"></div>
+              
+              <div class="relative flex items-center justify-between text-xs z-10">
+                <span class="text-slate-200 font-medium group-hover:text-white transition-colors">${opt.name}</span>
+                <span class="font-mono text-crimson-400 font-bold ml-2 flex-shrink-0">${pct}% (${opt.votes || 0})</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async votePoll(optionIndex) {
+        if (!this.currentCaseId) return;
+        try {
+          const res = await fetch(`/api/cases/${this.currentCaseId}/vote`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ option_index: optionIndex })
+          });
+          const data = await res.json();
+          this.currentCaseData.poll_options = data.options;
+          this.renderPoll(this.currentCaseData);
+          this.showToast("Theory vote recorded! 📊", "success");
+        } catch (e) {
+          this.showToast("Could not submit vote", "error");
+        }
+      }
+
+      renderComments(comments) {
+        document.getElementById('comments-count').innerText = comments.length;
+        const list = document.getElementById('comments-list');
+        if (comments.length === 0) {
+          list.innerHTML = `<p class="text-center text-xs text-slate-500 py-3">No theories posted yet. Be the first investigator to weigh in!</p>`;
+          return;
+        }
+
+        list.innerHTML = comments.map(c => `
+          <div class="p-3 rounded-xl bg-noir-950 border border-noir-800 text-xs space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-user-secret text-crimson-500 text-[10px]"></i>
+                ${c.author}
+              </span>
+              <span class="text-[10px] text-slate-500">${c.created_at || 'Just now'}</span>
+            </div>
+            ${c.theory_vote ? `<div class="text-[10px] text-amber-500 font-mono">Suspect Theory: "${c.theory_vote}"</div>` : ''}
+            <p class="text-slate-300 leading-relaxed pt-0.5">${c.comment}</p>
+          </div>
+        `).join('');
+      }
+
+      async submitComment(event) {
+        event.preventDefault();
+        if (!this.currentCaseId) return;
+
+        const author = document.getElementById('comment-author').value.trim();
+        const theory = document.getElementById('comment-theory').value.trim();
+        const body = document.getElementById('comment-body').value.trim();
+
+        if (!body) return;
+
+        try {
+          const res = await fetch(`/api/cases/${this.currentCaseId}/comments`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              author: author || "Anonymous Sleuth",
+              comment: body,
+              theory_vote: theory || null
+            })
+          });
+
+          if (res.ok) {
+            document.getElementById('comment-body').value = '';
+            document.getElementById('comment-theory').value = '';
+            const updated = await fetch(`/api/cases/${this.currentCaseId}`).then(r => r.json());
+            this.currentCaseData = updated;
+            this.renderComments(updated.comments || []);
+            this.showToast("Your theory has been filed! 📝", "success");
+          }
+        } catch (e) {
+          this.showToast("Failed to post comment", "error");
+        }
+      }
+
+      async likeCurrentCase() {
+        if (!this.currentCaseId) return;
+        try {
+          const res = await fetch(`/api/cases/${this.currentCaseId}/like`, { method: 'POST' });
+          const data = await res.json();
+          document.getElementById('detail-likes').innerText = data.likes;
+          this.showToast("Dossier upvoted ❤️", "success");
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      formatAudioTime(sec) {
+        if (!sec || isNaN(sec) || sec < 0) return '00:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+      }
+
+      getStoryVoiceSettings(style = 'noir') {
+        const voices = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+        const enVoices = voices.filter(v => v.lang.startsWith('en'));
+        const pool = enVoices.length > 0 ? enVoices : voices;
+
+        let chosenVoice = null;
+        let rate = 0.94;
+        let pitch = 0.96;
+
+        if (style === 'noir') {
+          // Deep, dramatic detective narrator
+          chosenVoice = pool.find(v => /Christopher|Guy|Eric|Ryan|Oliver|David|Mark|George/i.test(v.name) && !/Female|Zira/i.test(v.name))
+                     || pool.find(v => !/Female|Zira|Aria|Jenny/i.test(v.name))
+                     || pool[0] || null;
+          rate = 0.92;
+          pitch = 0.93;
+        } else if (style === 'profiler') {
+          // Expressive, articulate female investigator/profiler
+          chosenVoice = pool.find(v => /Aria|Jenny|Ava|Emma|Zira|Samantha|Victoria/i.test(v.name))
+                     || pool.find(v => /Female/i.test(v.name))
+                     || pool[0] || null;
+          rate = 0.95;
+          pitch = 1.02;
+        } else {
+          // Natural Studio Storyteller
+          chosenVoice = pool.find(v => /Natural|Neural|Google/i.test(v.name))
+                     || pool.find(v => /Guy|Aria|Christopher/i.test(v.name))
+                     || pool[0] || null;
+          rate = 0.95;
+          pitch = 0.98;
+        }
+
+        return { voice: chosenVoice, rate, pitch };
+      }
+
+      changeVoiceStyle(style) {
+        this.selectedVoiceStyle = style;
+        localStorage.setItem('crime_voice_style', style);
+        const styleName = style === 'noir' ? 'Noir Detective' : style === 'profiler' ? 'Forensic Profiler' : 'Natural Storyteller';
+        this.showToast(`Voice switched: ${styleName}`, "info");
+
+        if (this.isPlayingAudio) {
+          window.speechSynthesis.cancel();
+          setTimeout(() => this.speakCurrentChunk(), 60);
+        }
+      }
+
+      startProgressTicker() {
+        this.stopProgressTicker();
+        this.progressTickerInterval = setInterval(() => {
+          if (!this.isPlayingAudio) {
+            this.stopProgressTicker();
+            return;
+          }
+
+          const totalSec = this.audioTotalSeconds || 900;
+          this.audioElapsedSeconds = (this.audioElapsedSeconds || 0) + 0.25;
+          if (this.audioElapsedSeconds > totalSec) {
+            this.audioElapsedSeconds = totalSec;
+          }
+
+          const curTimeEl = document.getElementById('audio-current-time');
+          const slider = document.getElementById('audio-seek-slider');
+
+          if (curTimeEl) {
+            curTimeEl.innerText = this.formatAudioTime(Math.floor(this.audioElapsedSeconds));
+          }
+          if (slider) {
+            const pct = Math.min(100, (this.audioElapsedSeconds / totalSec) * 100);
+            slider.value = pct;
+          }
+        }, 250);
+      }
+
+      stopProgressTicker() {
+        if (this.progressTickerInterval) {
+          clearInterval(this.progressTickerInterval);
+          this.progressTickerInterval = null;
+        }
+      }
+
+      getCleanStoryText() {
+        if (!this.currentCaseData) return '';
+        const title = this.currentCaseData.title || '';
+        const author = this.currentCaseData.author ? `Reported by ${this.currentCaseData.author}.` : '';
+        const excerpt = this.currentCaseData.excerpt || '';
+        let rawContent = this.currentCaseData.content || '';
+        
+        // Strip images, HTML tags, and markdown formatting for smooth speech synthesis
+        let cleanContent = rawContent
+          .replace(/!\[(.*?)\]\(.*?\)/g, '')
+          .replace(/<[^>]+>/g, '')
+          .replace(/#{1,6}\s+/g, '')
+          .replace(/\*\*(.*?)\*\*/g, '$1')
+          .replace(/\*(.*?)\*/g, '$1')
+          .replace(/^[*-]\s+/gm, '')
+          .replace(/^\d+\.\s+/gm, '')
+          .replace(/>\s*/g, '')
+          .replace(/\[(.*?)\]\(.*?\)/g, '$1')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        return `${title}. ${author} Overview: ${excerpt}. Full investigative case file: ${cleanContent}`;
+      }
+
+      splitTextIntoChunks(text, maxChars = 190) {
+        const sentences = text.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [text];
+        const chunks = [];
+        let currentChunk = '';
+
+        for (let s of sentences) {
+          if ((currentChunk + s).length > maxChars) {
+            if (currentChunk.trim()) chunks.push(currentChunk.trim());
+            currentChunk = s;
+          } else {
+            currentChunk += s;
+          }
+        }
+        if (currentChunk.trim()) chunks.push(currentChunk.trim());
+        return chunks;
+      }
+
+      toggleAudioPlayer() {
+        if (!('speechSynthesis' in window)) {
+          this.showToast("Speech synthesis not supported in this browser", "error");
+          return;
+        }
+
+        if (this.isPlayingAudio) {
+          this.pauseAudioNarration();
+        } else {
+          this.playAudioNarration();
+        }
+      }
+
+      playAudioNarration() {
+        const icon = document.getElementById('audio-play-icon');
+        const wave = document.getElementById('audio-wave');
+        const totalTimeEl = document.getElementById('audio-total-time');
+
+        // Prepare chunks if not yet initialized
+        if (!this.audioChunks || this.audioChunks.length === 0) {
+          const fullText = this.getCleanStoryText();
+          this.audioChunks = this.splitTextIntoChunks(fullText, 190);
+          this.currentChunkIndex = 0;
+          this.audioTotalSeconds = (this.currentCaseData?.read_time || 15) * 60;
+          this.audioElapsedSeconds = 0;
+        }
+
+        if (totalTimeEl && this.audioTotalSeconds > 0) {
+          totalTimeEl.innerText = this.formatAudioTime(this.audioTotalSeconds);
+        }
+
+        this.isPlayingAudio = true;
+        this.isPausedAudio = false;
+
+        if (icon) icon.className = 'fa-solid fa-pause text-base';
+        if (wave) {
+          wave.classList.remove('opacity-30', 'paused-wave');
+          wave.classList.add('opacity-100');
+        }
+
+        this.startProgressTicker();
+        this.speakCurrentChunk();
+      }
+
+      pauseAudioNarration() {
+        this.stopProgressTicker();
+        if (window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+        }
+        this.isPlayingAudio = false;
+        this.isPausedAudio = true;
+
+        const icon = document.getElementById('audio-play-icon');
+        const status = document.getElementById('audio-status-text');
+        const wave = document.getElementById('audio-wave');
+
+        if (icon) icon.className = 'fa-solid fa-play text-base ml-0.5';
+        if (wave) {
+          wave.classList.remove('opacity-100');
+          wave.classList.add('opacity-30', 'paused-wave');
+        }
+
+        if (status && this.audioChunks && this.audioChunks.length > 0) {
+          const pct = Math.round((this.currentChunkIndex / this.audioChunks.length) * 100);
+          status.innerText = `Paused at ${pct}% • Click play to resume`;
+        }
+      }
+
+      speakCurrentChunk() {
+        if (!this.isPlayingAudio) return;
+
+        if (this.currentChunkIndex >= this.audioChunks.length) {
+          this.stopAudioNarration();
+          const status = document.getElementById('audio-status-text');
+          const slider = document.getElementById('audio-seek-slider');
+          if (status) status.innerText = 'Audio narration completed';
+          if (slider) slider.value = 100;
+          return;
+        }
+
+        const totalChunks = this.audioChunks.length || 1;
+        const totalSec = this.audioTotalSeconds || 900;
+        // Sync baseline elapsed seconds for this chunk
+        this.audioElapsedSeconds = (this.currentChunkIndex / totalChunks) * totalSec;
+
+        const slider = document.getElementById('audio-seek-slider');
+        const curTimeEl = document.getElementById('audio-current-time');
+        const totalTimeEl = document.getElementById('audio-total-time');
+        const status = document.getElementById('audio-status-text');
+
+        const pct = Math.min(100, Math.round((this.currentChunkIndex / totalChunks) * 100));
+        if (slider) slider.value = pct;
+        if (curTimeEl) curTimeEl.innerText = this.formatAudioTime(Math.floor(this.audioElapsedSeconds));
+        if (totalTimeEl && this.audioTotalSeconds > 0) {
+          totalTimeEl.innerText = this.formatAudioTime(this.audioTotalSeconds);
+        }
+        if (status) {
+          status.innerText = `Narrating story • Part ${this.currentChunkIndex + 1} of ${totalChunks} (${pct}%)`;
+        }
+
+        const chunkText = this.audioChunks[this.currentChunkIndex];
+        const utterance = new SpeechSynthesisUtterance(chunkText);
+        utterance.lang = 'en-US';
+
+        const style = this.selectedVoiceStyle || localStorage.getItem('crime_voice_style') || 'noir';
+        const voiceConfig = this.getStoryVoiceSettings(style);
+        utterance.rate = voiceConfig.rate;
+        utterance.pitch = voiceConfig.pitch;
+        if (voiceConfig.voice) {
+          utterance.voice = voiceConfig.voice;
+        }
+
+        utterance.onend = () => {
+          if (this.isPlayingAudio) {
+            this.currentChunkIndex++;
+            this.speakCurrentChunk();
+          }
+        };
+
+        utterance.onerror = (e) => {
+          if (e.error !== 'canceled' && e.error !== 'interrupted') {
+            this.stopAudioNarration();
+          }
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      onAudioSeek(sliderValue) {
+        const pct = Math.max(0, Math.min(100, parseFloat(sliderValue) || 0));
+
+        if (!this.audioChunks || this.audioChunks.length === 0) {
+          const fullText = this.getCleanStoryText();
+          this.audioChunks = this.splitTextIntoChunks(fullText, 190);
+          this.audioTotalSeconds = (this.currentCaseData?.read_time || 15) * 60;
+        }
+
+        const totalChunks = this.audioChunks.length || 1;
+        this.currentChunkIndex = Math.min(Math.floor((pct / 100) * totalChunks), totalChunks - 1);
+        this.audioElapsedSeconds = (pct / 100) * (this.audioTotalSeconds || 900);
+
+        const curTimeEl = document.getElementById('audio-current-time');
+        if (curTimeEl) curTimeEl.innerText = this.formatAudioTime(Math.floor(this.audioElapsedSeconds));
+
+        const status = document.getElementById('audio-status-text');
+        if (status) {
+          status.innerText = `Jumped to ${Math.round(pct)}% • Part ${this.currentChunkIndex + 1} of ${totalChunks}`;
+        }
+
+        if (this.isPlayingAudio) {
+          window.speechSynthesis.cancel();
+          setTimeout(() => this.speakCurrentChunk(), 60);
+        } else {
+          this.isPausedAudio = true;
+        }
+      }
+
+      skipAudio(seconds) {
+        if (!this.audioChunks || this.audioChunks.length === 0) {
+          this.playAudioNarration();
+          return;
+        }
+
+        const totalChunks = this.audioChunks.length || 1;
+        const totalSec = this.audioTotalSeconds || 900;
+        this.audioElapsedSeconds = Math.max(0, Math.min(totalSec, (this.audioElapsedSeconds || 0) + seconds));
+
+        const pct = Math.min(100, (this.audioElapsedSeconds / totalSec) * 100);
+        this.currentChunkIndex = Math.min(Math.floor((pct / 100) * totalChunks), totalChunks - 1);
+
+        const slider = document.getElementById('audio-seek-slider');
+        if (slider) slider.value = pct;
+
+        const curTimeEl = document.getElementById('audio-current-time');
+        if (curTimeEl) curTimeEl.innerText = this.formatAudioTime(Math.floor(this.audioElapsedSeconds));
+
+        const status = document.getElementById('audio-status-text');
+        if (status) {
+          status.innerText = `Skipped to ${Math.round(pct)}% (Part ${this.currentChunkIndex + 1}/${totalChunks})`;
+        }
+
+        if (this.isPlayingAudio) {
+          window.speechSynthesis.cancel();
+          setTimeout(() => this.speakCurrentChunk(), 60);
+        }
+      }
+
+      stopAudioNarration() {
+        this.stopProgressTicker();
+        if (window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+        }
+        this.isPlayingAudio = false;
+        this.isPausedAudio = false;
+        this.audioChunks = [];
+        this.currentChunkIndex = 0;
+        this.audioElapsedSeconds = 0;
+
+        const icon = document.getElementById('audio-play-icon');
+        const status = document.getElementById('audio-status-text');
+        const slider = document.getElementById('audio-seek-slider');
+        const curTime = document.getElementById('audio-current-time');
+        const wave = document.getElementById('audio-wave');
+
+        if (icon) icon.className = 'fa-solid fa-play text-base ml-0.5';
+        if (status) status.innerText = 'Listen to full case investigation';
+        if (slider) slider.value = 0;
+        if (curTime) curTime.innerText = '00:00';
+        if (wave) {
+          wave.classList.remove('opacity-100');
+          wave.classList.add('opacity-30', 'paused-wave');
+        }
+      }
+
+      // Tip Line Modal Controls
+      openTipModal() {
+        document.getElementById('modal-tip').classList.remove('hidden');
+      }
+
+      closeTipModal() {
+        document.getElementById('modal-tip').classList.add('hidden');
+      }
+
+      async handleTipSubmit(e) {
+        e.preventDefault();
+        const case_title = document.getElementById('tip-title').value.trim();
+        const location_year = document.getElementById('tip-location').value.trim();
+        const details = document.getElementById('tip-details').value.trim();
+        const links = document.getElementById('tip-links').value.trim();
+        const submitter = document.getElementById('tip-submitter').value.trim();
+        const email = document.getElementById('tip-email').value.trim();
+
+        if (!case_title || !details) return;
+
+        try {
+          const res = await fetch('/api/tips', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              case_title,
+              location_year,
+              details,
+              links,
+              submitter: submitter || "Anonymous Sleuth",
+              email
+            })
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            document.getElementById('tip-form').reset();
+            this.closeTipModal();
+            this.showToast("🚨 Tip Received! Our cold case team is reviewing your lead.", "success");
+          } else {
+            this.showToast("Failed to transmit lead.", "error");
+          }
+        } catch (err) {
+          this.showToast("Network error submitting lead.", "error");
+        }
+      }
+
+      // Bookmarking
+      isBookmarked(id) {
+        return this.bookmarks.includes(Number(id));
+      }
+
+      toggleBookmarkById(id) {
+        const numId = Number(id);
+        if (this.isBookmarked(numId)) {
+          this.bookmarks = this.bookmarks.filter(b => b !== numId);
+          this.showToast("Removed from saved dossiers", "info");
+        } else {
+          this.bookmarks.push(numId);
+          this.showToast("Dossier bookmarked for offline reading 🔖", "success");
+        }
+        localStorage.setItem('crime_bookmarks', JSON.stringify(this.bookmarks));
+        this.updateSavedBadge();
+        this.renderCases();
+        this.updateDetailBookmarkIcon();
+      }
+
+      toggleCurrentBookmark() {
+        if (this.currentCaseId) {
+          this.toggleBookmarkById(this.currentCaseId);
+        }
+      }
+
+      updateDetailBookmarkIcon() {
+        const btn = document.getElementById('detail-bookmark-btn');
+        if (!btn || !this.currentCaseId) return;
+        const saved = this.isBookmarked(this.currentCaseId);
+        btn.innerHTML = `<i class="${saved ? 'fa-solid fa-bookmark text-crimson-500' : 'fa-regular fa-bookmark'}"></i>`;
+      }
+
+      updateSavedBadge() {
+        const count = this.bookmarks.length;
+        const mobileBadge = document.getElementById('saved-badge');
+        const headerBadge = document.getElementById('header-saved-count');
+        if (mobileBadge) {
+          mobileBadge.classList.toggle('hidden', count === 0);
+        }
+        if (headerBadge) {
+          if (count > 0) {
+            headerBadge.innerText = count;
+            headerBadge.classList.remove('hidden');
+          } else {
+            headerBadge.classList.add('hidden');
+          }
+        }
+      }
+
+      openBookmarksView() {
+        document.getElementById('view-feed').classList.add('hidden');
+        document.getElementById('view-article').classList.add('hidden');
+        document.getElementById('view-bookmarks').classList.remove('hidden');
+
+        this.setBottomNavActive('saved');
+
+        const grid = document.getElementById('bookmarks-grid');
+        const empty = document.getElementById('bookmarks-empty');
+
+        const savedCases = this.cases.filter(c => this.bookmarks.includes(c.id));
+        if (savedCases.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          grid.innerHTML = savedCases.map(c => `
+            <div onclick="app.openCaseDetail(${c.id})" class="p-3.5 rounded-2xl bg-noir-900 border border-noir-800 flex gap-3 cursor-pointer hover:border-crimson-600/70 transition-all">
+              <img src="${c.banner_url || ''}" class="w-20 h-20 rounded-xl object-cover flex-shrink-0 bg-noir-950">
+              <div class="flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between text-[10px]">
+                    <span class="text-crimson-400 font-semibold uppercase font-mono">${c.category}</span>
+                    ${this.getIntensityCompact(c.intensity_level)}
+                  </div>
+                  <h4 class="text-xs font-bold text-white line-clamp-2 mt-1">${c.title}</h4>
+                </div>
+                <div class="flex items-center justify-between text-[10px] text-slate-500 pt-1">
+                  <span>⏱️ ${c.read_time} min read</span>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-slate-400"><i class="fa-regular fa-eye mr-1"></i>${c.views}</span>
+                    <button onclick="event.stopPropagation(); app.toggleBookmarkById(${c.id})" class="text-crimson-500 hover:text-crimson-400" title="Remove">
+                      <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      clearAllBookmarks() {
+        this.bookmarks = [];
+        localStorage.setItem('crime_bookmarks', '[]');
+        this.updateSavedBadge();
+        this.openBookmarksView();
+        this.showToast("All bookmarked dossiers cleared", "info");
+      }
+
+      // Navigation & Modals
+      goHome() {
+        this.stopAudioNarration();
+        this.currentCategory = "All Cases";
+        this.searchQuery = "";
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) searchInput.value = '';
+        const searchBar = document.getElementById('search-bar');
+        if (searchBar) searchBar.classList.add('hidden');
+
+        document.getElementById('view-article').classList.add('hidden');
+        document.getElementById('view-bookmarks').classList.add('hidden');
+        document.getElementById('view-feed').classList.remove('hidden');
+
+        const homeFeaturedHeader = document.getElementById('home-featured-header');
+        if (homeFeaturedHeader) homeFeaturedHeader.classList.remove('hidden');
+        document.getElementById('feed-title').innerText = "Active Investigative Files & Archives";
+
+        this.renderCategories();
+        this.loadCases();
+        this.setBottomNavActive('home');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      goBack() {
+        this.goHome();
+      }
+
+      setBottomNavActive(tab) {
+        const homeBtn = document.getElementById('nav-btn-home');
+        const hotBtn = document.getElementById('nav-btn-hot');
+        const savedBtn = document.getElementById('nav-btn-saved');
+
+        if (homeBtn) homeBtn.className = `flex flex-col items-center justify-center flex-1 py-1 ${tab === 'home' ? 'text-crimson-500' : 'text-slate-400'}`;
+        if (hotBtn) hotBtn.className = `flex flex-col items-center justify-center flex-1 py-1 ${tab === 'hot' ? 'text-crimson-500' : 'text-slate-400'}`;
+        if (savedBtn) savedBtn.className = `flex flex-col items-center justify-center flex-1 py-1 ${tab === 'saved' ? 'text-crimson-500' : 'text-slate-400'} relative`;
+      }
+
+      filterByCategory(catName) {
+        this.stopAudioNarration();
+        this.currentCategory = catName;
+        this.renderCategories();
+
+        // Switch view back to main dossiers feed
+        document.getElementById('view-article').classList.add('hidden');
+        document.getElementById('view-bookmarks').classList.add('hidden');
+        document.getElementById('view-feed').classList.remove('hidden');
+
+        const homeFeaturedHeader = document.getElementById('home-featured-header');
+        if (homeFeaturedHeader) {
+          homeFeaturedHeader.classList.toggle('hidden', catName !== "All Cases");
+        }
+        document.getElementById('feed-title').innerText = catName === "All Cases" 
+          ? "Active Investigative Files & Archives" 
+          : `${catName} Dossiers`;
+
+        this.setBottomNavActive('home');
+        this.loadCases();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      filterByIntensity() {
+        this.currentSort = "intensity";
+        document.getElementById('sort-select').value = "intensity";
+        this.setBottomNavActive('hot');
+        this.goHome();
+        this.loadCases();
+      }
+
+      changeSort(val) {
+        this.currentSort = val;
+        this.loadCases();
+      }
+
+      toggleSearch() {
+        const bar = document.getElementById('search-bar');
+        bar.classList.toggle('hidden');
+        if (!bar.classList.contains('hidden')) {
+          document.getElementById('search-input').focus();
+        }
+      }
+
+      clearSearch() {
+        document.getElementById('search-input').value = '';
+        this.searchQuery = '';
+        document.getElementById('view-article').classList.add('hidden');
+        document.getElementById('view-bookmarks').classList.add('hidden');
+        document.getElementById('view-feed').classList.remove('hidden');
+        this.loadCases();
+      }
+
+      handleSearchInput(event) {
+        this.searchQuery = event.target.value.trim();
+        // Switch to feed view so search results are immediately visible
+        if (this.searchQuery) {
+          document.getElementById('view-article').classList.add('hidden');
+          document.getElementById('view-bookmarks').classList.add('hidden');
+          document.getElementById('view-feed').classList.remove('hidden');
+        }
+        this.loadCases();
+      }
+
+      resetFilters() {
+        this.stopAudioNarration();
+        this.currentCategory = "All Cases";
+        this.searchQuery = "";
+        document.getElementById('search-input').value = '';
+        document.getElementById('search-bar').classList.add('hidden');
+        document.getElementById('view-article').classList.add('hidden');
+        document.getElementById('view-bookmarks').classList.add('hidden');
+        document.getElementById('view-feed').classList.remove('hidden');
+        this.renderCategories();
+        this.loadCases();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Reading Settings Modals
+      toggleReaderSettingsModal() {
+        const modal = document.getElementById('modal-reader-settings');
+        modal.classList.toggle('hidden');
+      }
+
+      setFontSize(size) {
+        const content = document.getElementById('detail-content');
+        if (!content) return;
+        content.classList.remove('text-xs', 'text-sm', 'text-base', 'text-lg', 'text-xl');
+        if (size === 'sm') content.classList.add('text-xs');
+        else if (size === 'base') content.classList.add('text-sm');
+        else if (size === 'lg') content.classList.add('text-base');
+        else if (size === 'xl') content.classList.add('text-lg');
+
+        localStorage.setItem('crime_size', size);
+      }
+
+      setFontFamily(family) {
+        const content = document.getElementById('detail-content');
+        if (!content) return;
+        content.classList.remove('reader-font-serif', 'reader-font-sans');
+        if (family === 'serif') {
+          content.classList.add('reader-font-serif');
+        } else {
+          content.classList.add('reader-font-sans');
+        }
+        localStorage.setItem('crime_font', family);
+      }
+
+      setTheme(theme) {
+        const isWhite = (theme === 'white' || theme === 'light');
+        document.body.classList.remove('theme-noir', 'theme-oled', 'theme-sepia', 'theme-white', 'theme-black');
+        const detailContent = document.getElementById('detail-content');
+        if (isWhite) {
+          document.body.classList.add('theme-white');
+          if (detailContent) {
+            detailContent.classList.remove('text-slate-200');
+            detailContent.classList.add('text-slate-900');
+          }
+          localStorage.setItem('crime_theme', 'white');
+        } else {
+          document.body.classList.add('theme-black');
+          if (detailContent) {
+            detailContent.classList.remove('text-slate-900');
+            detailContent.classList.add('text-slate-200');
+          }
+          localStorage.setItem('crime_theme', 'black');
+        }
+
+        const btnBlack = document.getElementById('theme-btn-black');
+        const btnWhite = document.getElementById('theme-btn-white');
+        if (btnBlack && btnWhite) {
+          if (isWhite) {
+            btnWhite.className = "py-2.5 px-3 rounded-xl bg-white border-2 border-crimson-600 text-slate-900 text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-all ring-2 ring-crimson-500/40";
+            btnBlack.className = "py-2.5 px-3 rounded-xl bg-black border border-zinc-700 text-zinc-400 text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-all hover:border-crimson-500";
+          } else {
+            btnBlack.className = "py-2.5 px-3 rounded-xl bg-black border-2 border-crimson-600 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-all ring-2 ring-crimson-500/40";
+            btnWhite.className = "py-2.5 px-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-all hover:border-crimson-500";
+          }
+        }
+      }
+
+      shareCase() {
+        if (navigator.share && this.currentCaseData) {
+          navigator.share({
+            title: this.currentCaseData.title,
+            text: this.currentCaseData.excerpt,
+            url: window.location.href
+          }).catch(() => {});
+        } else {
+          navigator.clipboard.writeText(window.location.href);
+          this.showToast("Dossier link copied to clipboard 📋", "info");
+        }
+      }
+
+      showToast(msg, type = "info") {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+        const toastIcon = document.getElementById('toast-icon');
+
+        toastMsg.innerText = msg;
+        if (type === "success") {
+          toastIcon.className = "fa-solid fa-circle-check text-emerald-400";
+        } else if (type === "error") {
+          toastIcon.className = "fa-solid fa-triangle-exclamation text-crimson-500";
+        } else {
+          toastIcon.className = "fa-solid fa-circle-info text-ambernoir";
+        }
+
+        toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
+        }, 3000);
+      }
+    }
+
+    const app = new CrimePortalApp();
+  </script>
+</body>
+</html>

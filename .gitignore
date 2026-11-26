@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+mingit/
+cloudflared.exe
+check_*.py
+update_case_images.py
+seed_new_dossiers.py
+

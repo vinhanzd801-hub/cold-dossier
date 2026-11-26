@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>COMMAND CENTER | The Cold Dossier Admin</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            noir: {
+              950: '#07080a',
+              900: '#0d0f14',
+              850: '#13161e',
+              800: '#1b1f2b',
+              700: '#282d3e',
+              600: '#3a4157'
+            },
+            crimson: {
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            cinzel: ['Cinzel', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-noir-950 text-slate-200 font-sans min-h-screen selection:bg-crimson-600 selection:text-white">
+
+  <!-- LOGIN CONTAINER -->
+  <div id="login-section" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-noir-900 border border-noir-800 rounded-3xl p-6 shadow-2xl text-center space-y-6">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-crimson-700 to-noir-950 border border-crimson-600 flex items-center justify-center mx-auto shadow-xl shadow-crimson-900/40">
+        <i class="fa-solid fa-lock text-crimson-500 text-2xl"></i>
+      </div>
+      
+      <div>
+        <h2 class="font-cinzel text-lg font-black text-white tracking-wider">COMMAND CENTER</h2>
+        <p class="text-xs text-slate-400 mt-1">Investigator Access Required</p>
+      </div>
+
+      <form onsubmit="adminApp.handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-[11px] text-slate-400 font-mono text-left mb-1.5 uppercase">Admin Passcode / PIN:</label>
+          <input 
+            id="admin-pin-input"
+            type="password" 
+            maxlength="20"
+            required
+            placeholder="••••••••"
+            class="w-full p-3 rounded-xl bg-noir-950 border border-noir-700 text-center text-white tracking-widest text-lg font-mono focus:border-crimson-500 focus:outline-none"
+          >
+          <span class="block text-[10px] text-slate-500 mt-1 text-left font-mono">Default PIN: 8888</span>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs tracking-wider uppercase shadow-lg shadow-crimson-900/30 transition-all active:scale-98">
+          Authenticate Access
+        </button>
+      </form>
+
+      <div class="pt-2 border-t border-noir-800">
+        <a href="/" class="text-xs text-slate-400 hover:text-white flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Return to Public Archive</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD CONTAINER (Protected) -->
+  <div id="dashboard-section" class="hidden min-h-screen pb-12">
+    <!-- Admin Top Navbar -->
+    <header class="sticky top-0 z-40 bg-noir-950/95 backdrop-blur-md border-b border-noir-800 px-4 sm:px-6 h-14">
+      <div class="max-w-6xl mx-auto h-full flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded bg-crimson-900/60 border border-crimson-600 flex items-center justify-center text-crimson-500 text-xs">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div>
+            <span class="font-cinzel text-sm font-bold text-white tracking-wide">ADMIN CONSOLE</span>
+            <span class="block text-[8px] text-emerald-400 font-mono uppercase leading-tight">● Authenticated</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="/" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-noir-850 hover:bg-noir-800 border border-noir-700 text-slate-300 hover:text-white text-xs flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            <span class="hidden sm:inline">View Site</span>
+          </a>
+          <button onclick="adminApp.logout()" class="px-2.5 py-1.5 rounded-lg bg-crimson-950/80 hover:bg-crimson-900 border border-crimson-800 text-crimson-300 text-xs flex items-center gap-1">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+      
+      <!-- Action Bar & Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="p-4 rounded-2xl bg-noir-900 border border-noir-800">
+          <span class="text-[10px] text-slate-400 font-mono uppercase block">Total Dossiers</span>
+          <span id="stat-cases" class="text-2xl font-black text-white mt-1 block">0</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-noir-900 border border-noir-800">
+          <span class="text-[10px] text-slate-400 font-mono uppercase block">Total Views</span>
+          <span id="stat-views" class="text-2xl font-black text-crimson-400 mt-1 block">0</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-noir-900 border border-noir-800 cursor-pointer hover:border-amber-500/50 transition-colors" onclick="adminApp.switchTab('tips')">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-slate-400 font-mono uppercase block">Tip Line Leads</span>
+            <span id="stat-tips-badge" class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">Active</span>
+          </div>
+          <span id="stat-tips" class="text-2xl font-black text-amber-500 mt-1 block">0</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-noir-900 border border-noir-800 flex flex-col justify-between">
+          <span class="text-[10px] text-slate-400 font-mono uppercase block">Admin Action</span>
+          <button onclick="adminApp.openPublishModal()" class="w-full mt-2 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-crimson-900/30">
+            <i class="fa-solid fa-plus"></i>
+            <span>New Dossier</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex border-b border-noir-800 gap-4 text-xs font-bold">
+        <button id="tab-btn-cases" onclick="adminApp.switchTab('cases')" class="pb-3 border-b-2 border-crimson-500 text-white flex items-center gap-2 transition-all">
+          <i class="fa-solid fa-folder-open text-crimson-500"></i>
+          <span>Published Dossiers (<span id="tab-count-cases">0</span>)</span>
+        </button>
+        <button id="tab-btn-tips" onclick="adminApp.switchTab('tips')" class="pb-3 border-b-2 border-transparent text-slate-400 hover:text-white flex items-center gap-2 transition-all">
+          <i class="fa-solid fa-bullhorn text-amber-500"></i>
+          <span>Reader Tip Line Inbox (<span id="tab-count-tips">0</span>)</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: Case Management List -->
+      <div id="tab-content-cases" class="rounded-2xl bg-noir-900 border border-noir-800 overflow-hidden shadow-xl">
+        <div class="p-4 border-b border-noir-800 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-folder-tree text-crimson-500"></i>
+            <h3 class="font-cinzel text-sm font-bold text-white uppercase tracking-wider">
+              Manage Published Case Files
+            </h3>
+          </div>
+          <button onclick="adminApp.openPublishModal()" class="px-3 py-1.5 rounded-lg bg-crimson-600 text-white text-xs font-bold flex items-center gap-1">
+            <i class="fa-solid fa-plus"></i>
+            <span>Publish Dossier</span>
+          </button>
+        </div>
+
+        <div id="cases-list" class="divide-y divide-noir-800">
+          <!-- Rendered cases -->
+        </div>
+      </div>
+
+      <!-- TAB 2: Reader Tip Line Inbox -->
+      <div id="tab-content-tips" class="hidden rounded-2xl bg-noir-900 border border-noir-800 overflow-hidden shadow-xl">
+        <div class="p-4 border-b border-noir-800 bg-noir-950/60 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-bullhorn text-amber-500"></i>
+            <div>
+              <h3 class="font-cinzel text-sm font-bold text-white uppercase tracking-wider">
+                Reader Submitted Leads & Case Suggestions
+              </h3>
+              <p class="text-[11px] text-slate-400">Review leads submitted via the public red Tip-Off button</p>
+            </div>
+          </div>
+          <button onclick="adminApp.loadTips()" class="px-2.5 py-1.5 rounded-lg bg-noir-800 hover:bg-noir-700 text-slate-300 text-xs flex items-center gap-1">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>Refresh</span>
+          </button>
+        </div>
+
+        <div id="tips-list" class="divide-y divide-noir-800">
+          <!-- Rendered tips -->
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- PUBLISH NEW CASE MODAL -->
+  <div id="admin-publish-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-xl max-h-[92vh] bg-noir-900 border border-noir-700 rounded-t-3xl sm:rounded-2xl flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-noir-800 bg-noir-950">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-file-circle-plus text-crimson-500"></i>
+          <h3 id="modal-title-text" class="font-cinzel text-sm font-bold uppercase tracking-wider text-white">
+            Publish Case Dossier
+          </h3>
+        </div>
+        <button onclick="adminApp.closePublishModal()" class="w-8 h-8 rounded-full bg-noir-800 text-slate-400 hover:text-white flex items-center justify-center text-sm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="admin-case-form" onsubmit="adminApp.handleCaseSubmit(event)" class="p-5 overflow-y-auto space-y-4 text-xs">
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Case Headline / Title (*)</label>
+          <input id="form-title" type="text" required placeholder="e.g. The Zodiac Killer: 5 Decades of Blood-Stained Ciphers..." class="w-full p-2.5 rounded-xl bg-noir-950 border border-noir-700 text-white focus:border-crimson-500 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Category (*)</label>
+            <select id="form-category" class="w-full p-2.5 rounded-xl bg-noir-950 border border-noir-700 text-white focus:border-crimson-500 focus:outline-none">
+              <option value="Latest News">Latest News</option>
+              <option value="Classic Cases">Classic Cases</option>
+              <option value="Most Notorious">Most Notorious</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Intensity Level (1 - 5 🔥)</label>
+            <select id="form-intensity" class="w-full p-2.5 rounded-xl bg-noir-950 border border-noir-700 text-amber-500 focus:border-crimson-500 focus:outline-none font-medium">
+              <option value="5">🔥🔥🔥🔥🔥 (Maximum Suspense)</option>
+              <option value="4" selected>🔥🔥🔥🔥 (High Tension)</option>
+              <option value="3">🔥🔥🔥 (Intriguing Mystery)</option>
+              <option value="2">🔥🔥 (Investigative)</option>
+              <option value="1">🔥 (Light Chronicle)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Estimated Reading Time</label>
+            <input id="form-readtime" type="number" min="1" max="60" value="5" class="w-full p-2.5 rounded-xl bg-noir-950 border border-noir-700 text-white focus:border-crimson-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Author / Profiler</label>
+            <input id="form-author" type="text" value="Cold Case Detective" class="w-full p-2.5 rounded-xl bg-noir-950 border border-noir-700 text-white focus:border-crimson-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Hero Image URL</label>
+          <input id="form-banner" type="url" placeholder="https://images.unsplash.com/..." class="w-full p-2.5 rounded-xl bg-noir-950 border border-noir-700 text-white focus:border-crimson-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Opening Excerpt / Teaser (*)</label>
+          <textarea id="form-excerpt" rows="2" required placeholder="A 2-sentence teaser hook for mobile readers..." class="w-full p-2.5 rounded-xl bg-noir-950 border border-noir-700 text-white focus:border-crimson-500 focus:outline-none resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Full Investigative Story (*)</label>
+          <textarea id="form-content" rows="6" required placeholder="Full narrative with timeline, clues, and suspense (supports markdown ### headers)..." class="w-full p-2.5 rounded-xl bg-noir-950 border border-noir-700 text-white focus:border-crimson-500 focus:outline-none font-serif text-xs leading-relaxed"></textarea>
+        </div>
+
+        <div class="pt-2">
+          <button id="btn-submit-case" type="submit" class="w-full py-3 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-crimson-900/40">
+            Publish Dossier to Public Feed
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    class AdminApp {
+      constructor() {
+        this.token = localStorage.getItem('cold_dossier_admin_token') || null;
+        this.cases = [];
+        this.tips = [];
+        this.currentTab = 'cases';
+        this.editingCaseId = null;
+        this.init();
+      }
+
+      init() {
+        if (this.token) {
+          this.showDashboard();
+        } else {
+          this.showLogin();
+        }
+      }
+
+      async handleLogin(e) {
+        e.preventDefault();
+        const pin = document.getElementById('admin-pin-input').value.trim();
+        try {
+          const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pin })
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            this.token = data.token;
+            localStorage.setItem('cold_dossier_admin_token', this.token);
+            this.showDashboard();
+          } else {
+            alert('Invalid Admin PIN. Access Denied.');
+          }
+        } catch (err) {
+          alert('Server connection error.');
+        }
+      }
+
+      logout() {
+        this.token = null;
+        localStorage.removeItem('cold_dossier_admin_token');
+        this.showLogin();
+      }
+
+      showLogin() {
+        document.getElementById('login-section').classList.remove('hidden');
+        document.getElementById('dashboard-section').classList.add('hidden');
+      }
+
+      async showDashboard() {
+        document.getElementById('login-section').classList.add('hidden');
+        document.getElementById('dashboard-section').classList.remove('hidden');
+        await this.loadCases();
+        await this.loadTips();
+      }
+
+      switchTab(tab) {
+        this.currentTab = tab;
+        const btnCases = document.getElementById('tab-btn-cases');
+        const btnTips = document.getElementById('tab-btn-tips');
+        const contentCases = document.getElementById('tab-content-cases');
+        const contentTips = document.getElementById('tab-content-tips');
+
+        if (tab === 'cases') {
+          btnCases.className = "pb-3 border-b-2 border-crimson-500 text-white flex items-center gap-2 transition-all";
+          btnTips.className = "pb-3 border-b-2 border-transparent text-slate-400 hover:text-white flex items-center gap-2 transition-all";
+          contentCases.classList.remove('hidden');
+          contentTips.classList.add('hidden');
+        } else {
+          btnTips.className = "pb-3 border-b-2 border-amber-500 text-white flex items-center gap-2 transition-all";
+          btnCases.className = "pb-3 border-b-2 border-transparent text-slate-400 hover:text-white flex items-center gap-2 transition-all";
+          contentCases.classList.add('hidden');
+          contentTips.classList.remove('hidden');
+        }
+      }
+
+      async loadCases() {
+        try {
+          const res = await fetch('/api/cases');
+          this.cases = await res.json();
+          this.renderCasesList();
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      renderCasesList() {
+        const list = document.getElementById('cases-list');
+        const statCases = document.getElementById('stat-cases');
+        const statViews = document.getElementById('stat-views');
+        const tabCountCases = document.getElementById('tab-count-cases');
+
+        statCases.innerText = this.cases.length;
+        tabCountCases.innerText = this.cases.length;
+        const totalViews = this.cases.reduce((sum, c) => sum + (c.views || 0), 0);
+        statViews.innerText = totalViews.toLocaleString();
+
+        if (this.cases.length === 0) {
+          list.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">No cases published yet.</div>`;
+          return;
+        }
+
+        list.innerHTML = this.cases.map(c => `
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-noir-850/60 transition-colors">
+            <div class="flex items-start gap-3">
+              <img src="${c.banner_url || 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80'}" class="w-14 h-14 rounded-xl object-cover bg-noir-950 flex-shrink-0">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[10px] text-crimson-400 font-bold">${c.case_code}</span>
+                  <span class="text-[10px] px-1.5 py-0.2 rounded bg-noir-800 text-slate-400">${c.category}</span>
+                </div>
+                <h4 class="text-xs font-bold text-white line-clamp-1">${c.title}</h4>
+                <div class="text-[10px] text-slate-500 font-mono">
+                  <span>${c.created_at || ''}</span> • <span>${c.views} views</span> • <span>${c.likes} likes</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 self-end sm:self-center">
+              <a href="/?case=${c.id}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-noir-800 hover:bg-noir-700 text-slate-300 text-xs font-medium">
+                View
+              </a>
+              <button onclick="adminApp.openEditModal(${c.id})" class="px-2.5 py-1.5 rounded-lg bg-noir-800 hover:bg-amber-950 hover:text-amber-400 border border-noir-700 text-slate-300 text-xs font-medium">
+                Edit
+              </button>
+              <button onclick="adminApp.deleteCase(${c.id}, '${c.title.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-lg bg-crimson-950 hover:bg-crimson-900 border border-crimson-900 text-crimson-400 text-xs font-medium">
+                Delete
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      async loadTips() {
+        try {
+          const res = await fetch('/api/admin/tips', {
+            headers: { 'x-admin-token': this.token }
+          });
+          if (res.ok) {
+            this.tips = await res.json();
+            this.renderTipsList();
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      renderTipsList() {
+        const list = document.getElementById('tips-list');
+        const statTips = document.getElementById('stat-tips');
+        const tabCountTips = document.getElementById('tab-count-tips');
+
+        statTips.innerText = this.tips.length;
+        tabCountTips.innerText = this.tips.length;
+
+        if (this.tips.length === 0) {
+          list.innerHTML = `<div class="p-8 text-center text-xs text-slate-500">No reader tips or suggestions in the inbox.</div>`;
+          return;
+        }
+
+        list.innerHTML = this.tips.map(t => `
+          <div class="p-4 sm:p-5 hover:bg-noir-850/60 transition-colors space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">LEAD #${t.id}</span>
+                <span class="text-xs font-bold text-white">${t.case_title}</span>
+                ${t.location_year ? `<span class="text-[11px] text-slate-400 font-mono">(${t.location_year})</span>` : ''}
+              </div>
+              <div class="text-[10px] text-slate-500 font-mono">
+                Received: ${t.created_at}
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-300 bg-noir-950 p-3 rounded-xl border border-noir-800 leading-relaxed font-sans whitespace-pre-wrap">${t.details}</p>
+
+            ${t.links ? `
+              <div class="text-[11px] text-slate-400 flex items-center gap-1.5 overflow-hidden">
+                <i class="fa-solid fa-link text-crimson-400 text-xs"></i>
+                <span class="font-mono text-slate-500">Source:</span>
+                <a href="${t.links}" target="_blank" class="text-crimson-400 hover:underline truncate">${t.links}</a>
+              </div>
+            ` : ''}
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pt-2 border-t border-noir-800/80 gap-3">
+              <div class="text-[11px] text-slate-400">
+                Submitted by: <span class="text-slate-200 font-medium">${t.submitter || 'Anonymous'}</span>
+                ${t.email ? `• <a href="mailto:${t.email}" class="text-slate-400 hover:text-white font-mono">${t.email}</a>` : ''}
+              </div>
+
+              <div class="flex items-center gap-2 self-end sm:self-auto">
+                <button onclick="adminApp.draftDossierFromTip(${t.id})" class="px-3 py-1.5 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-crimson-900/40">
+                  <i class="fa-solid fa-pen-nib"></i>
+                  <span>Draft Dossier</span>
+                </button>
+                <button onclick="adminApp.deleteTip(${t.id})" class="px-3 py-1.5 rounded-lg bg-noir-800 hover:bg-crimson-950 hover:text-crimson-400 border border-noir-700 text-slate-400 text-xs flex items-center gap-1">
+                  <i class="fa-solid fa-trash-can"></i>
+                  <span>Dismiss</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      draftDossierFromTip(tipId) {
+        const tip = this.tips.find(t => t.id === tipId);
+        if (!tip) return;
+
+        // Pre-fill publish form with the tip's information
+        document.getElementById('form-title').value = tip.case_title;
+        document.getElementById('form-excerpt').value = tip.details.length > 140 ? tip.details.slice(0, 140) + '...' : tip.details;
+        document.getElementById('form-content').value = `### The Case of ${tip.case_title}\n\n**Location & Period:** ${tip.location_year || 'Unknown'}\n\n${tip.details}\n\n### Primary Leads & Observations\n\nInvestigative notes cataloged by cold case contributors. Further forensic verification ongoing.\n\n${tip.links ? `### Reference Material\n* ${tip.links}` : ''}`;
+        
+        this.openPublishModal();
+      }
+
+      async deleteTip(tipId) {
+        if (!confirm('Are you sure you want to dismiss this lead?')) return;
+        try {
+          const res = await fetch(`/api/admin/tips/${tipId}`, {
+            method: 'DELETE',
+            headers: { 'x-admin-token': this.token }
+          });
+          if (res.ok) {
+            await this.loadTips();
+          } else {
+            alert('Failed to delete tip.');
+          }
+        } catch (err) {
+          alert('Network error.');
+        }
+      }
+
+      async deleteCase(id, title) {
+        if (!confirm(`Are you sure you want to permanently delete: "${title}"?`)) return;
+        try {
+          const res = await fetch(`/api/cases/${id}`, {
+            method: 'DELETE',
+            headers: { 'x-admin-token': this.token }
+          });
+          if (res.ok) {
+            await this.loadCases();
+          } else {
+            alert('Failed to delete case.');
+          }
+        } catch (err) {
+          alert('Network error.');
+        }
+      }
+
+      openPublishModal() {
+        if (!this.editingCaseId) {
+          document.getElementById('modal-title-text').innerText = "Publish Case Dossier";
+          document.getElementById('btn-submit-case').innerText = "Publish Dossier to Public Feed";
+          document.getElementById('admin-case-form').reset();
+        }
+        document.getElementById('admin-publish-modal').classList.remove('hidden');
+      }
+
+      closePublishModal() {
+        this.editingCaseId = null;
+        document.getElementById('admin-publish-modal').classList.add('hidden');
+      }
+
+      async openEditModal(caseId) {
+        try {
+          const res = await fetch(`/api/cases/${caseId}`);
+          const c = await res.json();
+          this.editingCaseId = caseId;
+          document.getElementById('modal-title-text').innerText = `Edit Dossier: ${c.case_code || ''}`;
+          document.getElementById('btn-submit-case').innerText = "Save Case Updates";
+          document.getElementById('form-title').value = c.title || '';
+          document.getElementById('form-category').value = c.category || 'Unsolved Mysteries';
+          document.getElementById('form-intensity').value = c.intensity_level || 4;
+          document.getElementById('form-readtime').value = c.read_time || 5;
+          document.getElementById('form-author').value = c.author || 'Cold Case Detective';
+          document.getElementById('form-banner').value = c.banner_url || '';
+          document.getElementById('form-excerpt').value = c.excerpt || '';
+          document.getElementById('form-content').value = c.content || '';
+          this.openPublishModal();
+        } catch (err) {
+          alert('Could not load case details for editing.');
+        }
+      }
+
+      async handleCaseSubmit(e) {
+        e.preventDefault();
+        const isEdit = !!this.editingCaseId;
+        const payload = {
+          title: document.getElementById('form-title').value.trim(),
+          category: document.getElementById('form-category').value,
+          intensity_level: parseInt(document.getElementById('form-intensity').value || 4),
+          read_time: parseInt(document.getElementById('form-readtime').value || 5),
+          author: document.getElementById('form-author').value.trim() || "Cold Case Detective",
+          banner_url: document.getElementById('form-banner').value.trim() || "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80",
+          excerpt: document.getElementById('form-excerpt').value.trim(),
+          content: document.getElementById('form-content').value.trim(),
+          timeline: [
+            { time: "Incident Recorded", event: "First responders arrive and secure perimeter." },
+            { time: "Forensic Breakthrough", event: "Key piece of physical evidence recovered." }
+          ],
+          evidence: [
+            { title: "Key Crime Scene Exhibit", desc: "Cataloged and logged under official custody.", classified: true }
+          ],
+          poll_question: "What is your primary theory on this case?",
+          poll_options: [
+            { name: "An unknown accomplice aided the perpetrator", votes: 42 },
+            { name: "The crime scene was staged to mislead forensics", votes: 88 },
+            { name: "The perpetrator had insider or institutional ties", votes: 65 }
+          ]
+        };
+
+        try {
+          const endpoint = isEdit ? `/api/cases/${this.editingCaseId}` : '/api/cases';
+          const method = isEdit ? 'PUT' : 'POST';
+
+          const res = await fetch(endpoint, {
+            method: method,
+            headers: { 
+              'Content-Type': 'application/json',
+              'x-admin-token': this.token 
+            },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            this.closePublishModal();
+            document.getElementById('admin-case-form').reset();
+            alert(isEdit ? '✅ Case updated successfully!' : '🎉 Dossier published to live site successfully!');
+            await this.loadCases();
+            this.switchTab('cases');
+          } else {
+            alert(data.detail || 'Could not save dossier.');
+          }
+        } catch (err) {
+          alert('Connection error.');
+        }
+      }
+    }
+
+    const adminApp = new AdminApp();
+  </script>
+</body>
+</html>
