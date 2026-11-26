@@ -766,7 +766,9 @@ def get_categories():
 
 # Serve Frontend Pages
 @app.get("/", response_class=HTMLResponse)
-def index_page():
+@app.get("/case/{case_id}", response_class=HTMLResponse)
+@app.get("/dossier/{case_id}", response_class=HTMLResponse)
+def index_page(case_id: Optional[int] = None):
     index_file = os.path.join(STATIC_DIR, "index.html")
     if os.path.exists(index_file):
         with open(index_file, "r", encoding="utf-8") as f:

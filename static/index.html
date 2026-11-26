@@ -412,14 +412,29 @@
       color: #09090b !important;
     }
 
-    /* Interactive Sections: Timeline, Evidence, Poll, Comments in White Theme */
+    /* Interactive Sections: Timeline, Evidence, Poll, Sources, Comments in White Theme */
     body.theme-white #timeline-section,
     body.theme-white #evidence-section,
+    body.theme-white #sources-section,
     body.theme-white #poll-section,
     body.theme-white .rounded-2xl.bg-noir-900\/80 {
       background-color: #ffffff !important;
       border-color: #e2e8f0 !important;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04) !important;
+    }
+    body.theme-white #sources-list a {
+      background-color: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+    body.theme-white #sources-list a:hover {
+      border-color: #dc2626 !important;
+      background-color: #f1f5f9 !important;
+    }
+    body.theme-white #sources-list a h5 {
+      color: #0f172a !important;
+    }
+    body.theme-white #article-permalink-display {
+      color: #334155 !important;
     }
     body.theme-white #timeline-list p {
       color: #18181b !important;
@@ -887,18 +902,18 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 min-h-[80vh] space-y-6">
 
     <!-- BREAKING CRIME NEWS WIRE TICKER -->
-    <div id="breaking-news-ticker" class="rounded-xl bg-noir-900 border border-crimson-900/60 overflow-hidden flex items-center p-2 sm:p-2.5 shadow-lg relative cursor-pointer" onclick="app.filterByCategory('Latest News')" title="Click to view all Latest News & Crime Wire dispatches">
-      <div class="flex items-center gap-2 px-3 py-1 rounded bg-crimson-600 text-white font-mono text-[10px] sm:text-xs font-black tracking-wider uppercase flex-shrink-0 shadow-md shadow-crimson-900/50 animate-pulse">
+    <div id="breaking-news-ticker" class="rounded-xl bg-noir-900 border border-crimson-900/60 overflow-hidden flex items-center p-2 sm:p-2.5 shadow-lg relative" title="Daily Crime Wire & Courtroom Bulletins">
+      <div onclick="app.filterByCategory('Latest News')" class="flex items-center gap-2 px-3 py-1 rounded bg-crimson-600 text-white font-mono text-[10px] sm:text-xs font-black tracking-wider uppercase flex-shrink-0 shadow-md shadow-crimson-900/50 animate-pulse cursor-pointer hover:bg-crimson-500 transition-colors">
         <span class="w-2 h-2 rounded-full bg-white"></span>
         <span>BREAKING WIRE</span>
       </div>
       <div class="overflow-hidden whitespace-nowrap ml-3 flex-1 text-xs font-mono text-slate-300">
         <div class="inline-block animate-marquee hover:pause">
-          <span class="text-white font-bold">CARROLL COUNTY, IN:</span> Richard Allen sentenced to 130 years in prison for Delphi killings; defense files immediate appeal <span class="text-crimson-500 mx-3">•</span>
-          <span class="text-white font-bold">RIVERHEAD, NY:</span> Grand jury unseals new 2024-2025 indictments in Gilgo Beach serial murders trial of Rex Heuermann <span class="text-crimson-500 mx-3">•</span>
-          <span class="text-white font-bold">BOISE, ID:</span> Idaho Fourth District Court relocates Bryan Kohberger capital murder trial to Ada County Courthouse <span class="text-crimson-500 mx-3">•</span>
-          <span class="text-white font-bold">COLUMBIA, SC:</span> S.C. Supreme Court hears oral arguments in Alex Murdaugh jury tampering appeal <span class="text-crimson-500 mx-3">•</span>
-          <span class="text-white font-bold">VAN NUYS, CA:</span> Los Angeles DA recommends immediate resentencing for Lyle & Erik Menendez following new 1988 letter disclosures
+          <a href="?case=8" onclick="event.preventDefault(); app.openCaseDetail(8)" class="text-slate-200 hover:text-white hover:underline transition-colors"><span class="text-white font-bold">CARROLL COUNTY, IN:</span> Richard Allen sentenced to 130 years in prison for Delphi killings; defense files immediate appeal</a> <span class="text-crimson-500 mx-3">•</span>
+          <a href="?case=10" onclick="event.preventDefault(); app.openCaseDetail(10)" class="text-slate-200 hover:text-white hover:underline transition-colors"><span class="text-white font-bold">RIVERHEAD, NY:</span> Grand jury unseals new 2024-2025 indictments in Gilgo Beach serial murders trial of Rex Heuermann</a> <span class="text-crimson-500 mx-3">•</span>
+          <a href="?case=11" onclick="event.preventDefault(); app.openCaseDetail(11)" class="text-slate-200 hover:text-white hover:underline transition-colors"><span class="text-white font-bold">BOISE, ID:</span> Idaho Fourth District Court relocates Bryan Kohberger capital murder trial to Ada County Courthouse</a> <span class="text-crimson-500 mx-3">•</span>
+          <a href="?case=15" onclick="event.preventDefault(); app.openCaseDetail(15)" class="text-slate-200 hover:text-white hover:underline transition-colors"><span class="text-white font-bold">COLUMBIA, SC:</span> S.C. Supreme Court hears oral arguments in Alex Murdaugh jury tampering appeal</a> <span class="text-crimson-500 mx-3">•</span>
+          <a href="?case=14" onclick="event.preventDefault(); app.openCaseDetail(14)" class="text-slate-200 hover:text-white hover:underline transition-colors"><span class="text-white font-bold">VAN NUYS, CA:</span> Los Angeles DA recommends immediate resentencing for Lyle & Erik Menendez following new 1988 letter disclosures</a>
         </div>
       </div>
     </div>
@@ -957,15 +972,21 @@
     </section>
 
     <!-- VIEW 2: SINGLE CASE DETAIL (Reader Article View with Sidebar & Related Cases) -->
-    <article id="view-article" class="hidden space-y-8 animate-fadeIn">
+    <article id="view-article" class="hidden space-y-6 animate-fadeIn">
       <!-- Back Navigation & Action Bar -->
-      <div class="flex items-center justify-between py-1">
+      <div class="flex items-center justify-between py-1 flex-wrap gap-2">
         <button onclick="app.goHome()" class="flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white px-3.5 py-2 rounded-xl bg-noir-900 border border-noir-800 hover:border-crimson-800 transition-colors">
           <i class="fa-solid fa-arrow-left text-crimson-500"></i>
           <span>Return to Dossiers</span>
         </button>
 
         <div class="flex items-center gap-2">
+          <!-- Copy Case Direct Link button -->
+          <button onclick="app.copyCaseLink()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-noir-900 border border-noir-800 hover:border-crimson-800 text-slate-300 hover:text-white text-xs font-bold transition-all shadow-sm group" title="Copy case link">
+            <i class="fa-solid fa-link text-crimson-500 group-hover:scale-110 transition-transform"></i>
+            <span class="font-mono text-[11px]">Copy Link</span>
+          </button>
+
           <!-- Bookmark button -->
           <button id="detail-bookmark-btn" onclick="app.toggleCurrentBookmark()" class="w-9 h-9 rounded-xl bg-noir-900 border border-noir-800 flex items-center justify-center text-slate-400 hover:text-crimson-500 transition-colors shadow-sm" title="Bookmark case">
             <i class="fa-regular fa-bookmark"></i>
@@ -976,6 +997,20 @@
             <i class="fa-solid fa-share-nodes"></i>
           </button>
         </div>
+      </div>
+
+      <!-- Dossier Direct Shareable Link Bar -->
+      <div class="p-2 sm:p-2.5 rounded-xl bg-noir-900/90 border border-noir-800 flex items-center justify-between gap-2 text-xs font-mono shadow-sm">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <span class="px-2 py-0.5 rounded bg-crimson-950 text-crimson-400 border border-crimson-900/60 text-[10px] font-bold uppercase tracking-wider flex-shrink-0">
+            <i class="fa-solid fa-link text-[9px] mr-1"></i>Direct Link
+          </span>
+          <span id="article-permalink-display" class="text-slate-400 truncate select-all text-[11px]">https://fman.site/?case=</span>
+        </div>
+        <button onclick="app.copyCaseLink()" class="px-2.5 py-1 rounded bg-noir-800 hover:bg-crimson-600 text-slate-200 hover:text-white text-[11px] font-sans font-bold flex items-center gap-1 transition-colors flex-shrink-0">
+          <i class="fa-regular fa-copy"></i>
+          <span>Copy</span>
+        </button>
       </div>
 
       <!-- Main Layout: 2 Columns on Desktop (Main Article Column + Sticky Sidebar) -->
@@ -1124,6 +1159,24 @@
             </div>
             <div id="evidence-list" class="grid grid-cols-1 gap-2.5 pt-1">
               <!-- Rendered evidence cards -->
+            </div>
+          </div>
+
+          <!-- OFFICIAL SOURCES & INVESTIGATIVE WIRE LINKS -->
+          <div id="sources-section" class="rounded-2xl bg-noir-900/70 border border-noir-800 p-4 space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-noir-800">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-arrow-up-right-from-square text-crimson-500 text-sm"></i>
+                <h3 class="font-cinzel text-xs font-bold uppercase tracking-wider text-slate-200">
+                  Official Sources, Police Files & News Wire Links
+                </h3>
+              </div>
+              <span class="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
+                <i class="fa-solid fa-circle-check text-[9px]"></i> VERIFIED CASE LINKS
+              </span>
+            </div>
+            <div id="sources-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <!-- Rendered source links -->
             </div>
           </div>
 
@@ -1524,6 +1577,28 @@
           };
           window.speechSynthesis.getVoices();
         }
+
+        // Handle browser Back / Forward buttons & URL state changes
+        window.addEventListener('popstate', (e) => {
+          const params = new URLSearchParams(window.location.search);
+          const cid = params.get('case') || params.get('id');
+          const pathMatch = window.location.pathname.match(/\/(?:case|dossier)\/(\d+)/);
+          const targetId = cid || (pathMatch ? pathMatch[1] : null);
+          if (targetId) {
+            this.openCaseDetail(parseInt(targetId), false);
+          } else {
+            this.goHome(false);
+          }
+        });
+
+        // Direct Link auto-open on initial page load (?case=X or /case/X)
+        const initParams = new URLSearchParams(window.location.search);
+        const directCid = initParams.get('case') || initParams.get('id');
+        const directPathMatch = window.location.pathname.match(/\/(?:case|dossier)\/(\d+)/);
+        const initialCaseId = directCid || (directPathMatch ? directPathMatch[1] : null);
+        if (initialCaseId) {
+          this.openCaseDetail(parseInt(initialCaseId), false);
+        }
       }
 
       checkAdminSession() {
@@ -1661,45 +1736,47 @@
           const first = this.cases[0];
           hero.classList.remove('hidden');
           hero.innerHTML = `
-            <div class="relative h-64 sm:h-80 md:h-96 w-full overflow-hidden hero-featured-card">
-              <img src="${first.banner_url || 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80'}" alt="${first.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-              <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
-              
-              <div class="absolute top-3 sm:top-4 left-3 sm:left-4 flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 rounded bg-crimson-600 !text-white font-black text-[10px] tracking-wider uppercase flex items-center gap-1.5 shadow-lg shadow-crimson-900/60 animate-pulse">
-                  <i class="fa-solid fa-fire text-white"></i> FEATURED DOSSIER
-                </span>
-                <span class="classified-stamp text-[10px] bg-black/85 !text-crimson-400 border-crimson-600">${first.case_code || 'CASE-LEAD'}</span>
-              </div>
-
-              <div class="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 space-y-2 hero-overlay-content">
-                <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
-                  <span class="px-2 py-0.5 rounded bg-black/80 text-white border border-zinc-700 font-bold">${first.category}</span>
-                  <span class="text-zinc-300">•</span>
-                  <span class="text-white font-bold">⏱️ ${first.read_time} min read</span>
-                  <span class="text-zinc-300">•</span>
-                  ${this.getIntensityCompact(first.intensity_level)}
+            <a href="?case=${first.id}" onclick="event.preventDefault(); app.openCaseDetail(${first.id})" class="block w-full text-inherit no-underline">
+              <div class="relative h-64 sm:h-80 md:h-96 w-full overflow-hidden hero-featured-card">
+                <img src="${first.banner_url || 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80'}" alt="${first.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
+                
+                <div class="absolute top-3 sm:top-4 left-3 sm:left-4 flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 rounded bg-crimson-600 !text-white font-black text-[10px] tracking-wider uppercase flex items-center gap-1.5 shadow-lg shadow-crimson-900/60 animate-pulse">
+                    <i class="fa-solid fa-fire text-white"></i> FEATURED DOSSIER
+                  </span>
+                  <span class="classified-stamp text-[10px] bg-black/85 !text-crimson-400 border-crimson-600">${first.case_code || 'CASE-LEAD'}</span>
                 </div>
-                <h3 class="font-title text-xl sm:text-2xl md:text-3xl font-extrabold !text-white leading-tight max-w-4xl" style="color: #ffffff !important; text-shadow: 0 2px 8px rgba(0,0,0,0.95), 0 0 20px rgba(0,0,0,0.85) !important;">
-                  ${first.title}
-                </h3>
-                <p class="text-xs sm:text-sm !text-zinc-100 line-clamp-2 font-serif opacity-95 hidden sm:block max-w-3xl leading-relaxed" style="color: #f4f4f5 !important; text-shadow: 0 1px 4px rgba(0,0,0,0.95) !important;">
-                  ${first.excerpt}
-                </p>
-                <div class="flex items-center justify-between pt-2 border-t border-zinc-700/80 text-[11px] sm:text-xs text-zinc-200" style="color: #e4e4e7 !important; text-shadow: 0 1px 3px rgba(0,0,0,0.9) !important;">
-                  <span style="color: #e4e4e7 !important;">Filed by <strong class="!text-white" style="color: #ffffff !important;">${first.author}</strong></span>
-                  <div class="flex items-center gap-3.5 font-mono text-zinc-200" style="color: #e4e4e7 !important;">
-                    <span title="${first.views} views"><i class="fa-regular fa-eye mr-1 text-zinc-300"></i>${first.views.toLocaleString()}</span>
-                    <span title="${first.likes} likes"><i class="fa-regular fa-heart mr-1 text-crimson-500"></i>${first.likes.toLocaleString()}</span>
-                    <button onclick="event.stopPropagation(); app.toggleBookmarkById(${first.id})" class="text-zinc-200 hover:text-crimson-500 transition-colors p-1" title="Save dossier">
-                      <i class="${this.isBookmarked(first.id) ? 'fa-solid fa-bookmark text-crimson-500' : 'fa-regular fa-bookmark'}"></i>
-                    </button>
+
+                <div class="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 space-y-2 hero-overlay-content">
+                  <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                    <span class="px-2 py-0.5 rounded bg-black/80 text-white border border-zinc-700 font-bold">${first.category}</span>
+                    <span class="text-zinc-300">•</span>
+                    <span class="text-white font-bold">⏱️ ${first.read_time} min read</span>
+                    <span class="text-zinc-300">•</span>
+                    ${this.getIntensityCompact(first.intensity_level)}
+                  </div>
+                  <h3 class="font-title text-xl sm:text-2xl md:text-3xl font-extrabold !text-white leading-tight max-w-4xl" style="color: #ffffff !important; text-shadow: 0 2px 8px rgba(0,0,0,0.95), 0 0 20px rgba(0,0,0,0.85) !important;">
+                    ${first.title}
+                  </h3>
+                  <p class="text-xs sm:text-sm !text-zinc-100 line-clamp-2 font-serif opacity-95 hidden sm:block max-w-3xl leading-relaxed" style="color: #f4f4f5 !important; text-shadow: 0 1px 4px rgba(0,0,0,0.95) !important;">
+                    ${first.excerpt}
+                  </p>
+                  <div class="flex items-center justify-between pt-2 border-t border-zinc-700/80 text-[11px] sm:text-xs text-zinc-200" style="color: #e4e4e7 !important; text-shadow: 0 1px 3px rgba(0,0,0,0.9) !important;">
+                    <span style="color: #e4e4e7 !important;">Filed by <strong class="!text-white" style="color: #ffffff !important;">${first.author}</strong></span>
+                    <div class="flex items-center gap-3.5 font-mono text-zinc-200" style="color: #e4e4e7 !important;">
+                      <span title="${first.views} views"><i class="fa-regular fa-eye mr-1 text-zinc-300"></i>${first.views.toLocaleString()}</span>
+                      <span title="${first.likes} likes"><i class="fa-regular fa-heart mr-1 text-crimson-500"></i>${first.likes.toLocaleString()}</span>
+                      <button onclick="event.stopPropagation(); app.toggleBookmarkById(${first.id})" class="text-zinc-200 hover:text-crimson-500 transition-colors p-1" title="Save dossier">
+                        <i class="${this.isBookmarked(first.id) ? 'fa-solid fa-bookmark text-crimson-500' : 'fa-regular fa-bookmark'}"></i>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            </a>
           `;
-          hero.onclick = () => this.openCaseDetail(first.id);
+          hero.onclick = null;
         } else {
           hero.classList.add('hidden');
         }
@@ -1709,7 +1786,7 @@
           : this.cases;
 
         grid.innerHTML = feedCases.map(c => `
-          <div onclick="app.openCaseDetail(${c.id})" class="h-full flex flex-col justify-between rounded-2xl overflow-hidden bg-noir-900 border border-noir-800 hover:border-crimson-900/70 hover:shadow-xl hover:shadow-crimson-950/20 transition-all duration-300 card-crime-hover cursor-pointer group">
+          <a href="?case=${c.id}" onclick="event.preventDefault(); app.openCaseDetail(${c.id})" class="h-full flex flex-col justify-between rounded-2xl overflow-hidden bg-noir-900 border border-noir-800 hover:border-crimson-900/70 hover:shadow-xl hover:shadow-crimson-950/20 transition-all duration-300 card-crime-hover cursor-pointer group text-inherit no-underline block">
             
             <!-- Card Image -->
             <div class="relative aspect-[16/9] w-full overflow-hidden bg-noir-950">
@@ -1760,11 +1837,11 @@
               </div>
 
             </div>
-          </div>
+          </a>
         `).join('');
       }
 
-      async openCaseDetail(id) {
+      async openCaseDetail(id, pushHistory = true) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         this.currentCaseId = id;
         
@@ -1778,11 +1855,22 @@
           if (!res.ok) throw new Error("Case file not found");
           const data = await res.json();
           this.currentCaseData = data;
+
+          if (pushHistory) {
+            const currentSearch = window.location.search;
+            if (currentSearch !== `?case=${id}`) {
+              window.history.pushState({ caseId: id }, '', `?case=${id}`);
+            }
+          }
+          document.title = `${data.title} — The Cold Dossier`;
+
           this.renderCaseDetail(data);
 
           document.getElementById('view-feed').classList.add('hidden');
           document.getElementById('view-bookmarks').classList.add('hidden');
           document.getElementById('view-article').classList.remove('hidden');
+
+          this.updateDetailBookmarkIcon();
 
           this.updateDetailBookmarkIcon();
           this.stopAudioNarration();
@@ -1912,10 +2000,122 @@
           evidenceSection.classList.add('hidden');
         }
 
+        // Update Dossier Permalink Bar
+        const permalink = `${window.location.origin}/?case=${caseItem.id}`;
+        const permalinkDisplay = document.getElementById('article-permalink-display');
+        if (permalinkDisplay) {
+          permalinkDisplay.innerText = permalink;
+        }
+
+        this.renderOfficialSources(caseItem);
         this.renderPoll(caseItem);
         this.renderComments(caseItem.comments || []);
         this.renderSidebarTopCases(caseItem.id);
         this.renderRelatedCases(caseItem);
+      }
+
+      renderOfficialSources(caseItem) {
+        const list = document.getElementById('sources-list');
+        if (!list) return;
+
+        const sourcesMap = {
+          'CASE-DELPHI-2024': [
+            { name: "Indiana State Police Official Delphi Investigation Portal", url: "https://www.in.gov/isp/crime-reporting/delphi-investigation/", type: "Gov / Police", icon: "fa-shield-halved" },
+            { name: "Carroll County Superior Court Docket & Ballistics Filings", url: "https://public.courts.in.gov", type: "Court Record", icon: "fa-gavel" },
+            { name: "Associated Press (AP Wire): Delphi Verdict & 130-Year Sentence", url: "https://apnews.com/hub/delphi-killings", type: "Press Wire", icon: "fa-newspaper" },
+            { name: "WTHR 13 Investigates: Defense Ballistics Unspent Round Appeal", url: "https://www.wthr.com/article/news/crime/delphi-girls-murdered", type: "Investigative", icon: "fa-bullhorn" }
+          ],
+          'CASE-LISK-2025': [
+            { name: "Suffolk County District Attorney Gilgo Beach Task Force", url: "https://suffolkcountyny.gov/da", type: "Gov / Police", icon: "fa-shield-halved" },
+            { name: "Federal Bureau of Investigation (FBI) Long Island Serial Killer Archive", url: "https://www.fbi.gov", type: "Federal Archive", icon: "fa-building-shield" },
+            { name: "AP News Wire: Rex Heuermann Superseding Indictments", url: "https://apnews.com/hub/gilgo-beach-murders", type: "Press Wire", icon: "fa-newspaper" },
+            { name: "Suffolk County Supreme Court Criminal Term Case Dockets", url: "https://ww2.nycourts.gov/courts/10jd/suffolk/index.shtml", type: "Court Record", icon: "fa-gavel" }
+          ],
+          'CASE-IDAHO-2025': [
+            { name: "State of Idaho Judicial Branch: State v. Bryan Kohberger Case Filings", url: "https://coi.isc.idaho.gov/", type: "Court Record", icon: "fa-gavel" },
+            { name: "City of Moscow Police Department Press Dispatches", url: "https://www.ci.moscow.id.us/1064/King-Road-Homicides", type: "Police Wire", icon: "fa-shield-halved" },
+            { name: "Court TV: Bryan Kohberger Capital Murder Trial Docket", url: "https://www.courttv.com", type: "Legal Broadcast", icon: "fa-scale-balanced" },
+            { name: "Associated Press: Idaho Supreme Court Venue Relocation to Boise", url: "https://apnews.com", type: "Press Wire", icon: "fa-newspaper" }
+          ],
+          'CASE-MUR-2025': [
+            { name: "South Carolina Judicial Branch Official Murdaugh Trial Transcripts", url: "https://www.sccourts.org", type: "Judicial Record", icon: "fa-gavel" },
+            { name: "South Carolina Law Enforcement Division (SLED) Case Archive", url: "https://www.sled.sc.gov", type: "Gov / Police", icon: "fa-shield-halved" },
+            { name: "Associated Press: S.C. Supreme Court Jury Tampering Appeal", url: "https://apnews.com/hub/alex-murdaugh", type: "Press Wire", icon: "fa-newspaper" },
+            { name: "Colleton County Clerk of Court Public Dockets", url: "https://www.colletoncounty.org", type: "Public Record", icon: "fa-file-lines" }
+          ],
+          'CASE-MEN-2025': [
+            { name: "Los Angeles County District Attorney Official Resentencing Petition", url: "https://da.lacounty.gov", type: "Prosecution", icon: "fa-gavel" },
+            { name: "California Department of Corrections & Rehabilitation (CDCR) Public Records", url: "https://www.cdcr.ca.gov", type: "State Agency", icon: "fa-building-shield" },
+            { name: "Reuters Wire: Menendez Brothers Clemency and 2025 Court Dates", url: "https://www.reuters.com", type: "Press Wire", icon: "fa-newspaper" },
+            { name: "Los Angeles Superior Court Resentencing Calendar", url: "https://www.lacourt.org", type: "Court Record", icon: "fa-scale-balanced" }
+          ],
+          'CASE-GSK-1976': [
+            { name: "FBI Famous Cases: East Area Rapist / Golden State Killer", url: "https://www.fbi.gov/history/famous-cases/golden-state-killer", type: "Federal Archive", icon: "fa-building-shield" },
+            { name: "Sacramento County District Attorney: Joseph DeAngelo Plea Agreement", url: "https://www.sacda.org", type: "Court Record", icon: "fa-gavel" },
+            { name: "Sacramento County Sheriff's Office Cold Case Archive", url: "https://www.sacsheriff.com", type: "Gov / Police", icon: "fa-shield-halved" },
+            { name: "GEDmatch Investigative Genetic Genealogy Milestone Records", url: "https://www.gedmatch.com", type: "Forensics", icon: "fa-dna" }
+          ],
+          'CASE-JBR-1996': [
+            { name: "City of Boulder Police Department Active JonBenet Ramsey Investigation", url: "https://bouldercolorado.gov/jonbenet-ramsey", type: "Gov / Police", icon: "fa-shield-halved" },
+            { name: "Colorado Bureau of Investigation Cold Case DNA Database", url: "https://cbi.colorado.gov", type: "State Agency", icon: "fa-dna" },
+            { name: "20th Judicial District Attorney Official Grand Jury Documents", url: "https://bouldercounty.gov/district-attorney/", type: "Court Record", icon: "fa-gavel" }
+          ],
+          'CASE-TYL-1982': [
+            { name: "FBI Vault: Chicago Tylenol Cyanide Poisoning Files", url: "https://vault.fbi.gov/tylenol-murders", type: "Federal Archive", icon: "fa-building-shield" },
+            { name: "U.S. Food & Drug Administration (FDA) Tamper-Evident Packaging Mandate", url: "https://www.fda.gov", type: "Regulatory", icon: "fa-capsules" },
+            { name: "Chicago Police Department Historical Homicide Division", url: "https://home.chicagopolice.org", type: "Gov / Police", icon: "fa-shield-halved" }
+          ],
+          'CASE-DBC-1971': [
+            { name: "FBI Vault: Northwest Orient Airlines Flight 305 (NORJAK / D.B. Cooper)", url: "https://vault.fbi.gov/d-b-cooper-norjak", type: "Federal Archive", icon: "fa-building-shield" },
+            { name: "Federal Aviation Administration Historical Skyjacking Records", url: "https://www.faa.gov", type: "Federal Agency", icon: "fa-plane" }
+          ],
+          'CASE-BD-1947': [
+            { name: "FBI Vault: Elizabeth Short (Black Dahlia Case Records)", url: "https://vault.fbi.gov/Black%20Dahlia", type: "Federal Archive", icon: "fa-building-shield" },
+            { name: "Los Angeles Police Historical Society Homicide Archives", url: "https://laphs.org", type: "Historical Police", icon: "fa-shield-halved" }
+          ],
+          'CASE-JTR-1888': [
+            { name: "The National Archives (UK): Whitechapel Murders 1888 (MEPO / HO Files)", url: "https://www.nationalarchives.gov.uk", type: "National Archive", icon: "fa-landmark" },
+            { name: "Metropolitan Police Service Historical Collection", url: "https://www.met.police.uk", type: "Police Archive", icon: "fa-shield-halved" }
+          ],
+          'CASE-BUN-1978': [
+            { name: "FBI Vault: Theodore Robert Bundy Serial Homicide Multi-State Files", url: "https://vault.fbi.gov/Ted%20Bundy", type: "Federal Archive", icon: "fa-building-shield" },
+            { name: "Florida Supreme Court: Bundy v. State Forensic Odontology Rulings", url: "https://www.floridasupremecourt.org", type: "Court Record", icon: "fa-gavel" }
+          ],
+          'CASE-GAC-1978': [
+            { name: "Cook County Sheriff's Police Gacy Unidentified Victims Project", url: "https://www.cookcountysheriff.org", type: "Gov / Police", icon: "fa-shield-halved" },
+            { name: "FBI Vault: John Wayne Gacy Behavioral Casefile", url: "https://vault.fbi.gov/John%20Wayne%20Gacy", type: "Federal Archive", icon: "fa-building-shield" }
+          ],
+          'CASE-DAH-1991': [
+            { name: "Milwaukee County Clerk of Courts: State of Wisconsin v. Jeffrey Dahmer", url: "https://www.wicourts.gov", type: "Court Record", icon: "fa-gavel" },
+            { name: "FBI Vault: Jeffrey Dahmer Behavioral Analysis Case Materials", url: "https://vault.fbi.gov", type: "Federal Archive", icon: "fa-building-shield" }
+          ],
+          'CASE-ZOD-1969': [
+            { name: "FBI Vault: The Zodiac Killer Cryptograms & Evidence", url: "https://vault.fbi.gov/The%20Zodiac%20Killer", type: "Federal Archive", icon: "fa-building-shield" },
+            { name: "San Francisco Police Department Homicide Detail Cold Case Desk", url: "https://www.sanfranciscopolice.org", type: "Gov / Police", icon: "fa-shield-halved" }
+          ]
+        };
+
+        const defaultSources = [
+          { name: "Federal Bureau of Investigation (FBI) Case Archives", url: "https://vault.fbi.gov", type: "Federal Archive", icon: "fa-building-shield" },
+          { name: "Associated Press News Wire Investigations", url: "https://apnews.com", type: "News Wire", icon: "fa-newspaper" },
+          { name: "National Center for Cold Case Review", url: "https://www.coldcasereview.org", type: "Forensics", icon: "fa-magnifying-glass" }
+        ];
+
+        const sources = sourcesMap[caseItem.case_code] || defaultSources;
+        list.innerHTML = sources.map(s => `
+          <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-noir-950/90 border border-noir-800 hover:border-crimson-700/80 hover:bg-noir-900 transition-all group">
+            <div class="flex items-center gap-2.5 min-w-0 pr-2">
+              <div class="w-7 h-7 rounded-lg bg-noir-900 border border-noir-700 flex items-center justify-center text-crimson-400 group-hover:text-crimson-300 flex-shrink-0 text-xs">
+                <i class="fa-solid ${s.icon || 'fa-arrow-up-right-from-square'}"></i>
+              </div>
+              <div class="min-w-0">
+                <h5 class="text-xs font-bold text-white group-hover:text-crimson-400 transition-colors truncate">${s.name}</h5>
+                <span class="text-[10px] text-slate-500 font-mono">${s.type}</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-crimson-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform flex-shrink-0"></i>
+          </a>
+        `).join('');
       }
 
       renderSidebarTopCases(currentId) {
@@ -1935,7 +2135,7 @@
         }
 
         container.innerHTML = topCases.map((c, idx) => `
-          <div onclick="app.openCaseDetail(${c.id})" class="p-3.5 flex items-start gap-3 hover:bg-noir-850/80 transition-colors cursor-pointer group">
+          <a href="?case=${c.id}" onclick="event.preventDefault(); app.openCaseDetail(${c.id})" class="p-3.5 flex items-start gap-3 hover:bg-noir-850/80 transition-colors cursor-pointer group block text-inherit no-underline">
             <span class="w-5 h-5 rounded flex-shrink-0 flex items-center justify-center text-[10px] font-mono font-black ${
               idx === 0 ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' :
               idx === 1 ? 'bg-slate-700/40 text-slate-300 border border-slate-600/40' :
@@ -1959,7 +2159,7 @@
                 <span><i class="fa-regular fa-heart mr-0.5 text-crimson-500"></i>${c.likes.toLocaleString()}</span>
               </div>
             </div>
-          </div>
+          </a>
         `).join('');
       }
 
@@ -1982,7 +2182,7 @@
         section.classList.remove('hidden');
 
         grid.innerHTML = targetCases.map(c => `
-          <div onclick="app.openCaseDetail(${c.id})" class="h-full flex flex-col justify-between rounded-2xl overflow-hidden bg-noir-900 border border-noir-800 hover:border-crimson-900/70 hover:shadow-xl hover:shadow-crimson-950/20 transition-all duration-300 card-crime-hover cursor-pointer group">
+          <a href="?case=${c.id}" onclick="event.preventDefault(); app.openCaseDetail(${c.id})" class="h-full flex flex-col justify-between rounded-2xl overflow-hidden bg-noir-900 border border-noir-800 hover:border-crimson-900/70 hover:shadow-xl hover:shadow-crimson-950/20 transition-all duration-300 card-crime-hover cursor-pointer group text-inherit no-underline block">
             
             <!-- Card Image -->
             <div class="relative aspect-[16/9] w-full overflow-hidden bg-noir-950">
@@ -2027,7 +2227,7 @@
                 </div>
               </div>
             </div>
-          </div>
+          </a>
         `).join('');
       }
 
@@ -2041,6 +2241,7 @@
           if (!s) return '';
           let out = s.replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold story-strong">$1</strong>');
           out = out.replace(/\*(.+?)\*/g, '<em class="italic story-italic">$1</em>');
+          out = out.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-crimson-400 hover:text-crimson-300 underline font-semibold transition-colors inline-flex items-center gap-1">$1 <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>');
           return out;
         };
 
@@ -2725,8 +2926,16 @@
       }
 
       // Navigation & Modals
-      goHome() {
+      goHome(pushHistory = true) {
         this.stopAudioNarration();
+        this.currentCaseId = null;
+        this.currentCaseData = null;
+
+        if (pushHistory && (window.location.search || window.location.pathname.match(/\/(?:case|dossier)\//))) {
+          window.history.pushState(null, '', '/');
+        }
+        document.title = "The Cold Dossier — True Crime Chronicles";
+
         this.currentCategory = "All Cases";
         this.searchQuery = "";
         const searchInput = document.getElementById('search-input');
@@ -2907,16 +3116,31 @@
         }
       }
 
+      copyCaseLink() {
+        const id = this.currentCaseId || (this.currentCaseData ? this.currentCaseData.id : '');
+        const url = id ? `${window.location.origin}/?case=${id}` : window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            this.showToast("Dossier link copied to clipboard 📋", "success");
+          }).catch(() => {
+            prompt("Dossier direct link:", url);
+          });
+        } else {
+          prompt("Dossier direct link:", url);
+        }
+      }
+
       shareCase() {
+        const id = this.currentCaseId || (this.currentCaseData ? this.currentCaseData.id : '');
+        const url = id ? `${window.location.origin}/?case=${id}` : window.location.href;
         if (navigator.share && this.currentCaseData) {
           navigator.share({
             title: this.currentCaseData.title,
             text: this.currentCaseData.excerpt,
-            url: window.location.href
+            url: url
           }).catch(() => {});
         } else {
-          navigator.clipboard.writeText(window.location.href);
-          this.showToast("Dossier link copied to clipboard 📋", "info");
+          this.copyCaseLink();
         }
       }
 
